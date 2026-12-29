@@ -1020,49 +1020,33 @@ Nếu bạn muốn clip này nét hơn: xuất lại ở 200–250 kbps thì fil
 
 ---
 
-## 29. Đã đẩy lên GitHub (29/12/2026)
+## 31. Nền đen ngả xanh tím than (v33 — 29/12/2026)
 
-**Repo:** https://github.com/chupentamhanh/Absolute_Website_Portfolio
-**Nhánh:** `main` · **commit:** `b34a348` · **182 file** · đẩy xong trong 7,5 giây.
+Yêu cầu: vùng đen bớt "đen thui", thêm chút xanh tím than cho có chiều sâu. Chỉ đổi **màu nền**,
+không đổi bố cục, không đổi vàng đồng (brass) — vẫn giữ chất tối + đồng.
 
-### Cách làm
-Arena không có connector GitHub, nên dùng **SSH deploy key** của repo (không phải gửi token qua chat):
-1. Tạo khoá ed25519 riêng cho việc này → dán khoá công khai vào **Settings → Deploy keys** (tick *Allow write access*).
-2. `git remote add origin git@github.com:chupentamhanh/Absolute_Website_Portfolio.git`
-3. Repo đã có sẵn commit `Initial commit` (chỉ có README mặc định) → **không force push**, mà đặt commit
-   của mình lên trên: `git reset --mixed origin/main` rồi commit lại → lịch sử tuyến tính, commit của
-   chủ repo vẫn còn nguyên. File `README.md` mặc định (`# Absolute_Website_Portfolio`) được thay bằng
-   README hướng dẫn đầy đủ.
-4. `git push -u origin main` → `93f0c62..b34a348`.
+### Bảng màu mới (trong `:root` của `styles.css`)
+| Biến | Cũ | Mới | Vai trò |
+|---|---|---|---|
+| `--ink` | `#04080d` | **`#080c1c`** | nền chính, ngả indigo |
+| `--ink-deep` | `#010408` | **`#05070f`** | section nhấn, marquee |
+| `--night` | `#000206` | **`#03040c`** | đen sâu nhất |
+| `--ink-soft` | `#0b1620` | **`#0d1433`** | surface nổi |
+| `--panel` | `#0a141c` | **`#0b1128`** | card / panel |
+| `--cream-2` | `#101b24` | **`#101838`** | nền phụ trong card |
+| `--indigo` *(mới)* | — | `#2b3a7a` | quầng sáng nền |
+| `--indigo-deep` *(mới)* | — | `#1a2350` | viền/bóng tím than |
 
-### Đã kiểm chứng sau khi đẩy
-- `git ls-tree` trên GitHub: **182 file**, giống hệt bản local (`git diff HEAD origin/main` trống).
-- File lớn nhất trên GitHub: 7,9 MB (`assets/video/audio-visualization/find-myself.mp4`) — an toàn.
-- **Clone lại từ GitHub** vào thư mục khác rồi chạy thử: 6 trang tải sạch (404 = 0, lỗi JS = 0),
-  đếm đúng 8 clip ở trang Atmospheric, 18 clip ở Jewelry, 1 clip ở Audio Visualization, và phát thử
-  được clip `corner-restaurant.mp4` (960×540, 85 s). Tức repo trên GitHub là bản chạy được, không
-  phải chỉ là file nằm đó.
+Ngoài `:root`, các mã màu tối viết cứng trong file (11 mã: `#06090d`, `#101b24`, `#10202c`,
+`#0a141c`…) cũng được đổi sang tông tím than tương ứng, để không còn mảng nào bị "lạc màu".
 
-### Việc còn lại của chủ repo
-- Khoá private dùng để đẩy nằm ở `.ssh/id_ed25519` trong workspace. Muốn cắt quyền: xoá deploy key
-  trong **Settings → Deploy keys**. Muốn giữ để lần sau mình đẩy tiếp thì để nguyên.
-- Repo đang **private**: GitHub Pages chỉ miễn phí với repo public, nên hoặc chuyển public
-  (Settings → General → Danger zone → Change visibility) hoặc nối Netlify với repo private để có link riêng.
+**Quầng sáng:** `body` giờ có 2 lớp `radial-gradient` indigo (một ở góc trên trái, một ở góc trên
+phải) đè lên `linear-gradient` dọc từ `#0a1024` → `#05070f`. Nhờ vậy nền không còn phẳng một màu.
 
----
+### Kiểm tra
+- Độ tương phản (WCAG): chữ chính **16,7:1**, chữ mờ 60% **6,3:1** (AA cần ≥ 4,5), vàng đồng **9,0:1**, vàng sáng **12,9:1** — tất cả đạt.
+- 15 trang × 3 khổ: 404 = 0, tràn ngang = 0, lỗi JS = 0.
+- `V` (cache-bust) đã lên **33** để trình duyệt lấy CSS mới, không bị bản cũ trong cache.
 
-## 30. Làm việc ở session khác / máy khác (29/12/2026)
-
-GitHub Pages đã bật và chạy: **https://chupentamhanh.github.io/Absolute_Website_Portfolio/**
-(kiểm tra ngày 29/12: trang chủ, 12 trang dự án, `styles.css`, và cả clip 7,9 MB đều trả về 200).
-
-Để mở session mới mà vẫn preview được như session này, repo đã có thêm:
-- **`AGENTS.md`** — hướng dẫn cho AI agent: chạy preview thế nào (bind `0.0.0.0`, chạy nền), sửa
-  `data/projects.json` rồi `build-pages.py`, ràng buộc nội dung (lời mở đầu + mô tả chi tiết, mỗi ảnh
-  một lần, CV 3 trang), ngân sách < 50 MB / < 10 MB mỗi file, cách nén video, cách QA, cách deploy.
-  Một session mới chỉ cần đọc file này là làm đúng.
-- **`tools/preview.sh`** (macOS/Linux) và **`tools/preview.bat`** (Windows) — một lệnh là có server
-  ở `http://localhost:8000`, tự in thêm địa chỉ LAN để mở trên điện thoại cùng wifi.
-- README thêm mục **2b** tóm tắt đúng 3 bước: clone → chạy preview → push.
-
-Đã thử `tools/preview.sh` với cổng 8040: trả về 200, in đúng địa chỉ. Đã commit và push.
+Muốn nhích thêm màu: tăng độ đậm của `--indigo` / alpha trong `radial-gradient` của `body`.
+Muốn quay lại bản cũ: mọi giá trị cũ nằm trong bảng trên.
