@@ -1050,3 +1050,39 @@ phải) đè lên `linear-gradient` dọc từ `#0a1024` → `#05070f`. Nhờ v�
 
 Muốn nhích thêm màu: tăng độ đậm của `--indigo` / alpha trong `radial-gradient` của `body`.
 Muốn quay lại bản cũ: mọi giá trị cũ nằm trong bảng trên.
+
+---
+
+## 32. Sửa ảnh bìa Jewelry bị "nén dẹp" (v34 — 29/12/2026)
+
+**Triệu chứng:** ảnh bìa Jewelry 2022 (ảnh xem trước trong danh mục + ảnh lớn đầu trang dự án)
+nhìn như bị bóp dẹp theo chiều dọc — chiếc nhẫn thành hình bầu dục bè ngang.
+
+**Truy tìm nguyên nhân (theo thứ tự đã kiểm):**
+1. CSS: khung 16:9, ảnh 16:9, `object-fit: cover`, tỉ lệ render 1,786 vs 1,778 → **không méo do CSS**.
+2. File bìa so với việc sinh lại bằng `make-covers.py`: lệch trung bình 0,9/255 → **bìa đúng như code sinh ra**.
+3. Nguồn: `assets/img/work/raw/jewelry-2022.jpg` (1080×1080) khớp 99% với khung video ở t≈37,5 s của
+   `assets/video/jewelry/jewelry-original.mp4` (960×960) → **ảnh lấy từ clip montage**.
+4. So kích thước master các clip: **16/18 clip Jewelry là 4:5** (`768×960`), riêng clip montage
+   `jewelry-original` và `timelapse` là **1:1**. Và `_video-master/.../jewelry/oroboros.mp4` = **1080×1350 (4:5)**.
+   Trong master 4:5 chiếc nhẫn **tròn đúng**; trong montage 1:1 nó bị **kéo ngang 1,25×** (= 1350/1080).
+
+**Kết luận: bìa không bị lỗi CSS — nó lấy từ khung hình của clip montage, mà clip montage đã bị ép
+từ 4:5 xuống 1:1 khi xuất.** Tỉ lệ 1,25 chính là hệ số 1350 ÷ 1080.
+
+**Cách sửa:** lấy lại đúng khung hình đó từ **master 4:5** rồi dựng lại hai file:
+- `assets/img/work/raw/jewelry-2022.jpg` ← khung 1080×1350 tại t = 8,0 s của `oroboros.mp4`
+  (đã đối chiếu: khớp với khung cũ, lệch trung bình 2,75/255) — JPEG q82, 89 KB.
+- `assets/img/work/covers/07-jewelry-2022.jpg` ← dựng lại bằng nhánh `blurred_plate()` của
+  `make-covers.py` (nền mờ + ảnh **nguyên tỉ lệ**, không kéo giãn), xuất 1200×675 q82, 41 KB.
+- `tools/build-pages.py` sinh lại `du-an/jewelry-2022.html` với `width="1080" height="1350"`
+  (hàm `dims()` đọc kích thước thật nên tự đúng).
+
+**Hệ quả về cache:** URL ảnh thường không đổi khi thay nội dung, mà Pages đặt `max-age=600` → dễ thấy
+ảnh cũ tới 10 phút. Nên `build-pages.py` giờ có hàm `vurl()` tự gắn `?v=<V>` vào mọi URL ảnh bìa;
+`V` đã lên **34**.
+
+**Còn tồn (chưa sửa, chờ quyết):** chính clip `assets/video/jewelry/jewelry-original.mp4` (3,3 MB,
+960×960) vẫn đang bị nén dẹp 1,25×. Hai cách: (a) nhờ chủ dự án xuất lại montage đúng 4:5 từ project
+— chất lượng tốt nhất; (b) mình kéo giãn dọc 1,25× từ master 1080×1080 → 768×960 cho khớp 16 clip
+còn lại — nhanh nhưng chi tiết dọc phải nội suy. `timelapse.mp4` (960×960) là master vuông thật, không lỗi.
