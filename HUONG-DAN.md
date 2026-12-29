@@ -1017,3 +1017,34 @@ từ 220 → 170 kbps (xuất lại từ bản gốc trong `_video-master`, khô
 
 Nếu bạn muốn clip này nét hơn: xuất lại ở 200–250 kbps thì file ~9–11 MB, tổng site ~53 MiB (vẫn deploy
 được, chỉ nhích qua mốc khuyến nghị). Hoặc cắt còn 2 phút thì nhẹ hơn nhiều — nói là mình làm.
+
+---
+
+## 29. Đã đẩy lên GitHub (29/12/2026)
+
+**Repo:** https://github.com/chupentamhanh/Absolute_Website_Portfolio
+**Nhánh:** `main` · **commit:** `b34a348` · **182 file** · đẩy xong trong 7,5 giây.
+
+### Cách làm
+Arena không có connector GitHub, nên dùng **SSH deploy key** của repo (không phải gửi token qua chat):
+1. Tạo khoá ed25519 riêng cho việc này → dán khoá công khai vào **Settings → Deploy keys** (tick *Allow write access*).
+2. `git remote add origin git@github.com:chupentamhanh/Absolute_Website_Portfolio.git`
+3. Repo đã có sẵn commit `Initial commit` (chỉ có README mặc định) → **không force push**, mà đặt commit
+   của mình lên trên: `git reset --mixed origin/main` rồi commit lại → lịch sử tuyến tính, commit của
+   chủ repo vẫn còn nguyên. File `README.md` mặc định (`# Absolute_Website_Portfolio`) được thay bằng
+   README hướng dẫn đầy đủ.
+4. `git push -u origin main` → `93f0c62..b34a348`.
+
+### Đã kiểm chứng sau khi đẩy
+- `git ls-tree` trên GitHub: **182 file**, giống hệt bản local (`git diff HEAD origin/main` trống).
+- File lớn nhất trên GitHub: 7,9 MB (`assets/video/audio-visualization/find-myself.mp4`) — an toàn.
+- **Clone lại từ GitHub** vào thư mục khác rồi chạy thử: 6 trang tải sạch (404 = 0, lỗi JS = 0),
+  đếm đúng 8 clip ở trang Atmospheric, 18 clip ở Jewelry, 1 clip ở Audio Visualization, và phát thử
+  được clip `corner-restaurant.mp4` (960×540, 85 s). Tức repo trên GitHub là bản chạy được, không
+  phải chỉ là file nằm đó.
+
+### Việc còn lại của chủ repo
+- Khoá private dùng để đẩy nằm ở `.ssh/id_ed25519` trong workspace. Muốn cắt quyền: xoá deploy key
+  trong **Settings → Deploy keys**. Muốn giữ để lần sau mình đẩy tiếp thì để nguyên.
+- Repo đang **private**: GitHub Pages chỉ miễn phí với repo public, nên hoặc chuyển public
+  (Settings → General → Danger zone → Change visibility) hoặc nối Netlify với repo private để có link riêng.
