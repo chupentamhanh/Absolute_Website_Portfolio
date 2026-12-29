@@ -1,0 +1,32 @@
+# ---- hệ điều hành / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# ---- rác khi build / chạy thử ----
+tmp/
+__pycache__/
+*.pyc
+*.log
+rencode-report.json
+
+# ---- bản deploy sinh ra từ site/ (chạy lại bằng lệnh trong README) ----
+site-deploy/
+pentools-website.zip
+
+# ---- bản gốc video (rất nặng, giữ ở Drive, không đưa lên GitHub) ----
+_video-master/
+_archive-media/
+shots/
+
+# ---- ffmpeg không kèm trong repo ----
+tools/ffmpeg
+tools/ffmpeg.exe
+tools/*.bundle
+
+# ---- khoá / biến môi trường ----
+.env
+.env.*

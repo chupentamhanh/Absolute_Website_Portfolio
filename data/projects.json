@@ -1,0 +1,764 @@
+{
+  "projects": [
+    {
+      "slug": "fursona",
+      "title": "I Tried To Create A Fursona",
+      "cat": "character",
+      "catLabel": "Character",
+      "year": "2026",
+      "form": "Animation ngắn · bộ ảnh render",
+      "software": [
+        "Blender",
+        "Substance 3D Painter",
+        "Unreal Engine"
+      ],
+      "tags": [
+        "Character",
+        "Rigging",
+        "Animation"
+      ],
+      "cover": "assets/img/work/covers/01-fursona.jpg",
+      "coverAlt": "Nhân vật fursona lông đen với tay chân cơ khí",
+      "summary": "Nhân vật fursona nửa thú nửa máy: tự sculpt, tự rig, tự diễn hoạt — và tự chịu trận khi khớp tay trượt khỏi vai.",
+      "intro": "Tên dự án đã thành thật rồi: mình thử làm một fursona. Kết quả là một nhân vật nửa thú nửa máy — phần thân giữ chất hữu cơ, tay chân thay bằng chi tiết cơ khí. Mục tiêu: đi hết pipeline character trong một bài, từ lúc sculpt tới lúc nó biết bước đi.",
+      "body": [
+        "Thứ tự làm nghề: phác silhouette và tỉ lệ trước, sculpt phần thân, dựng riêng cụm tay chân cơ khí, rồi mới retopo và unwrap. Texture chia làm hai ngôn ngữ — lông mờ tản sáng ở phần thân, kim loại sơn xước ở phần máy. Chỗ giáp ranh giữa hai ngôn ngữ đó là chỗ mình ngồi lâu nhất.",
+        "Khớp là phần ác mộng. Tay chân cơ khí phải khít khi skin và không được trượt khi pose mạnh, nên mình tách thân và phần máy thành hai nhóm vùng skin riêng để chỉnh weight độc lập. Cách này chậm hơn, nhưng đổi lại: pose xấu nhất vẫn không lộ khe hở.",
+        "Xong rig thì diễn hoạt một đoạn ngắn trong Blender, rồi import sang Unreal Engine để xem lại chất liệu dưới ánh sáng thật — chất liệu chỉ đẹp trên viewport thì chưa tính. Bộ ảnh dưới đây lấy từ chính đoạn animation đó."
+      ],
+      "gallery": [
+        {
+          "src": "assets/img/work/fursona/01.jpg",
+          "caption": "Viewport — texture",
+          "alt": "Fursona — viewport có texture"
+        },
+        {
+          "src": "assets/img/work/fursona/02.jpg",
+          "caption": "Viewport — solid",
+          "alt": "Fursona — viewport solid"
+        },
+        {
+          "src": "assets/img/work/fursona/03.jpg",
+          "caption": "Viewport — wireframe",
+          "alt": "Fursona — viewport wireframe"
+        },
+        {
+          "src": "assets/img/work/fursona/04.jpg",
+          "caption": "Cận chi tiết — băng cờ trên tay",
+          "alt": "Fursona — cận chi tiết tay"
+        }
+      ],
+      "coverRaw": "assets/img/work/fursona.jpg",
+      "videos": [
+        {
+          "src": "assets/video/fursona/walk-original.mp4",
+          "poster": "assets/img/work/fursona/walk-loop-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "0:25 · có tiếng",
+          "caption": "Walk cycle test — bản gốc trên YouTube"
+        },
+        {
+          "src": "assets/video/fursona/walk-tiktok.mp4",
+          "poster": "assets/img/work/fursona/walk-tiktok-poster.jpg",
+          "ratio": "9/16",
+          "mode": "full",
+          "badge": "0:25 · có tiếng",
+          "caption": "New Walk Cycle Unlocked — bản dựng cho TikTok"
+        }
+      ]
+    },
+    {
+      "slug": "mystery-shack",
+      "title": "Mystery Shack — Gravity Falls Fan Project",
+      "cat": "environment",
+      "catLabel": "Environment",
+      "year": "2025",
+      "form": "Bộ ảnh render · dựng cảnh real-time",
+      "software": [
+        "Unreal Engine 5",
+        "Blender"
+      ],
+      "tags": [
+        "Environment",
+        "Real-time",
+        "Fanart"
+      ],
+      "cover": "assets/img/work/covers/04-mystery-shack.jpg",
+      "coverAlt": "Căn lều Mystery Shack dựng trong Unreal Engine 5",
+      "summary": "Dựng lại căn lều Mystery Shack của Gravity Falls trong UE5: blockout, model, material, rồi ánh sáng chiều xuyên tán cây.",
+      "intro": "Có những căn nhà trong phim hoạt hình mà xem xong là bắt buộc phải dựng lại. Mystery Shack là một trong số đó — nên mình làm nó bằng Unreal Engine 5, từ blockout tới ánh sáng real-time.",
+      "body": [
+        "Bắt đầu bằng blockout để chốt tỉ lệ căn lều so với mọi thứ quanh nó: totem, biển hiệu, hàng rào, cây. Bước này nghe nhàm chán nhưng quyết định phần lớn cảm giác về sau — lệch một chút là cả căn lều thành nhà kho.",
+        "Chi tiết tới sau: độ xô lệch của mái, vân gỗ, các mảng màu đặc trưng. Mình cố tình để vài chỗ hơi xiêu vẹo như bản gốc — căn lều này chưa bao giờ thẳng thớm, đó mới là nó.",
+        "Toàn bộ cảnh được dựng ánh sáng trong UE5 để giữ cảm giác của một buổi chiều nắng xuyên qua tán cây — thứ ánh sáng làm nên không khí của bộ phim. Nên phần này mình chỉnh lâu hơn phần model, dù nó chẳng nhìn thấy ở đâu cả."
+      ],
+      "gallery": [
+        {
+          "src": "assets/img/work/mystery-shack/11.jpg",
+          "caption": "Bảng hiệu và mái lều",
+          "alt": "Mystery Shack — bảng hiệu và mái lều"
+        },
+        {
+          "src": "assets/img/work/mystery-shack/12.jpg",
+          "caption": "Qua lớp cỏ tiền cảnh",
+          "alt": "Mystery Shack — nhìn qua lớp cỏ"
+        },
+        {
+          "src": "assets/img/work/mystery-shack/13.jpg",
+          "caption": "Hiên trước — máy bán nước và tủ đá",
+          "alt": "Mystery Shack — hiên trước"
+        },
+        {
+          "src": "assets/img/work/mystery-shack/14.jpg",
+          "caption": "Chính diện căn lều",
+          "alt": "Mystery Shack — chính diện"
+        },
+        {
+          "src": "assets/img/work/mystery-shack/15.jpg",
+          "caption": "Toàn cảnh — cây totem và bảng hiệu",
+          "alt": "Mystery Shack — toàn cảnh"
+        }
+      ],
+      "coverRaw": "assets/img/work/raw/mystery-shack.jpg",
+      "videos": [
+        {
+          "src": "assets/video/mystery-shack/shack-original.mp4",
+          "poster": "assets/img/work/mystery-shack/shack-loop-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "2:00 · có tiếng",
+          "caption": "Timeline gốc của fan project"
+        }
+      ]
+    },
+    {
+      "slug": "atmospheric-environments",
+      "title": "Atmospheric 3D Environment Compilation",
+      "cat": "environment",
+      "catLabel": "Environment",
+      "year": "2025",
+      "form": "Tuyển tập cảnh loop",
+      "software": [
+        "Blender",
+        "Unreal Engine 5"
+      ],
+      "tags": [
+        "Environment",
+        "Atmospheric",
+        "Loop"
+      ],
+      "cover": "assets/img/work/covers/05-atmospheric-environments.jpg",
+      "coverAlt": "Tuyển tập environment khí quyển",
+      "summary": "Tám cảnh khí quyển, tám kiểu thời tiết: mưa, sương, trăng, neon ướt — mỗi cảnh một đoạn loop dựng trong Blender và UE5.",
+      "intro": "Đây là phần mình thích làm nhất trong 3D: cảnh không có nhân vật, không có cốt truyện, chỉ có ánh sáng, thời tiết và những căn phòng biết kể chuyện. Tám cảnh, tám không khí khác nhau.",
+      "body": [
+        "Danh sách cảnh: Quán ăn góc phố, Rừng mưa, Rừng và sông, Rừng tối, Thành phố đêm, Căn phòng học, và hai cảnh Ánh trăng — một trên biển mây, một trên mặt nước.",
+        "Mỗi cảnh phải đọc được ngay trong một khung hình: hơi ấm từ cửa sổ quán ăn, sương dày trong rừng, neon ướt của thành phố đêm, ánh trăng rơi xuống nước. Blender lo phần model và bố cục; Unreal Engine 5 lo ánh sáng và chuyển động của khói, mưa, sương.",
+        "Không cảnh nào có nhân vật, nghĩa là không có gì cho người xem bám vào — chỉ còn ánh sáng và chuyển động. Đó cũng là lý do mình làm chúng: nếu khung hình tự đứng được một mình, thì mọi thứ thêm vào sau chỉ là chuyện phụ."
+      ],
+      "gallery": [],
+      "coverRaw": "assets/img/work/atmospheric-env.jpg",
+      "videos": [
+        {
+          "src": "assets/video/atmospheric-environments/corner-restaurant.mp4",
+          "poster": "assets/img/work/atmospheric-environments/corner-restaurant-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "1:25",
+          "caption": "Quán ăn góc phố — đêm"
+        },
+        {
+          "src": "assets/video/atmospheric-environments/rain-forest.mp4",
+          "poster": "assets/img/work/atmospheric-environments/rain-forest-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "0:10",
+          "caption": "Rừng mưa"
+        },
+        {
+          "src": "assets/video/atmospheric-environments/forest-river.mp4",
+          "poster": "assets/img/work/atmospheric-environments/forest-river-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "0:45",
+          "caption": "Rừng và sông"
+        },
+        {
+          "src": "assets/video/atmospheric-environments/dark-forest.mp4",
+          "poster": "assets/img/work/atmospheric-environments/dark-forest-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "1:00",
+          "caption": "Rừng tối"
+        },
+        {
+          "src": "assets/video/atmospheric-environments/night-city.mp4",
+          "poster": "assets/img/work/atmospheric-environments/night-city-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "1:35",
+          "caption": "Thành phố đêm"
+        },
+        {
+          "src": "assets/video/atmospheric-environments/study-room.mp4",
+          "poster": "assets/img/work/atmospheric-environments/study-room-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "1:50",
+          "caption": "Căn phòng học"
+        },
+        {
+          "src": "assets/video/atmospheric-environments/moonlight-1.mp4",
+          "poster": "assets/img/work/atmospheric-environments/moonlight-1-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "0:30",
+          "caption": "Ánh trăng I — trên biển mây"
+        },
+        {
+          "src": "assets/video/atmospheric-environments/moonlight-2.mp4",
+          "poster": "assets/img/work/atmospheric-environments/moonlight-2-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "0:30",
+          "caption": "Ánh trăng II — mặt nước"
+        }
+      ]
+    },
+    {
+      "slug": "mini-golf",
+      "title": "The Mini Golf Course — Environment Design",
+      "cat": "environment",
+      "catLabel": "Environment",
+      "year": "2025",
+      "form": "Bộ ảnh render",
+      "software": [
+        "Blender"
+      ],
+      "tags": [
+        "Environment",
+        "Stylized",
+        "Design"
+      ],
+      "cover": "assets/img/work/covers/06-mini-golf.jpg",
+      "coverAlt": "Sân mini golf stylized",
+      "summary": "Sân mini golf stylized: tỉ lệ phóng đại, bảng màu giới hạn, ánh sáng chia tầng — để mắt tự đi hết sân mà không cần mũi tên chỉ đường.",
+      "intro": "Một sân mini golf stylized, làm để trả lời câu hỏi: dẫn mắt người xem đi qua từng lỗ mà không cần mũi tên chỉ đường thì phải làm sao?",
+      "body": [
+        "Tỉ lệ hơi phóng đại để giữ chất đồ chơi: cỏ mềm, gờ chắn bo tròn, đạo cụ to hơn thực tế. Bảng màu giới hạn trong vài tông chính, mỗi khu vực một nhận diện riêng — nhiều màu quá thì vui mắt nhưng mất phương hướng.",
+        "Ánh sáng làm phần việc nặng nhất: vùng nắng gắt ở tiền cảnh, tối dần về phía sau để mắt có chỗ nghỉ. Chơi golf kém thì có thể đổ tại gậy, nhưng cảnh này mà khó nhìn thì lỗi hoàn toàn ở mình.",
+        "Bộ ảnh dưới đây là các góc chính của sân — đủ để thấy cách bố cục màu và ánh sáng chia khu, thay vì bắt bạn xem từng lỗ một."
+      ],
+      "gallery": [
+        {
+          "src": "assets/img/work/mini-golf/01.jpg",
+          "caption": "Breakdown: render · solid · unlit · wireframe",
+          "alt": "Mini golf — breakdown đường đi ven hồ"
+        },
+        {
+          "src": "assets/img/work/mini-golf/03.jpg",
+          "caption": "Breakdown: render · solid · unlit · wireframe",
+          "alt": "Mini golf — breakdown hồ nước và đồi cỏ"
+        }
+      ],
+      "coverRaw": "assets/img/work/raw/mini-golf.jpg",
+      "videos": [
+        {
+          "src": "assets/video/mini-golf/golf-original.mp4",
+          "poster": "assets/img/work/mini-golf/golf-loop-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "0:18 · có tiếng",
+          "caption": "Toàn cảnh sân golf — bản dựng gốc"
+        }
+      ]
+    },
+    {
+      "slug": "jewelry-2022",
+      "title": "Jewelry Renders Collection 2022",
+      "cat": "product",
+      "catLabel": "Product viz",
+      "year": "2022",
+      "form": "Tuyển tập video · 18 clip",
+      "software": [
+        "Rhino3D",
+        "Blender",
+        "Unreal Engine"
+      ],
+      "tags": [
+        "Product",
+        "Jewelry",
+        "Lookdev"
+      ],
+      "cover": "assets/img/work/covers/07-jewelry-2022.jpg",
+      "coverAlt": "Render trang sức bạc trên nền đá",
+      "summary": "18 clip trang sức bạc và hợp kim: dựng chuẩn trong Rhino3D, chất liệu trong Blender, render studio trong UE5.",
+      "intro": "Trang sức là nghề khó chiều: sai một chút ở độ phản xạ là món bạc thành nhựa. Việc của mình ở đây là đi từ bản vẽ kỹ thuật tới từng clip ngắn đủ đẹp để bán hàng.",
+      "body": [
+        "Đường đi của một mẫu: dựng chính xác trong Rhino3D theo kích thước thật, chuyển sang Blender để dựng bề mặt và chất liệu, rồi render trong Unreal Engine với ánh sáng studio. Không bước nào được phép 'ước lượng' — khách đeo lên tay là biết ngay.",
+        "Chất liệu là phần không cho phép sai: bạc, vàng và hợp kim phải phản xạ khác nhau rõ rệt, đá quý thì cần đúng độ trong và cách bắt sáng. Mỗi mẫu đều thử nhiều bộ đèn trước khi chốt — và thường chốt ở bộ thứ tư.",
+        "18 clip dưới đây là thành quả cuối: có mẫu quay một vòng, có mẫu chỉ vài giây đủ để ánh sáng chạy qua mặt đá. Clip ngắn không có nghĩa là làm nhanh — chỉ là phần hay nhất nằm gọn trong mấy giây đó."
+      ],
+      "gallery": [],
+      "coverRaw": "assets/img/work/raw/jewelry-2022.jpg",
+      "videos": [
+        {
+          "src": "assets/video/jewelry/jewelry-original.mp4",
+          "poster": "assets/img/work/jewelry/jewelry-loop-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "1:14 · có tiếng",
+          "caption": "Jewelry Collection — showreel bộ sưu tập"
+        },
+        {
+          "src": "assets/video/jewelry/battlefield.mp4",
+          "poster": "assets/img/work/jewelry/battlefield-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:05",
+          "caption": "Battlefield"
+        },
+        {
+          "src": "assets/video/jewelry/desert-tiger.mp4",
+          "poster": "assets/img/work/jewelry/desert-tiger-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:07",
+          "caption": "Desert Tiger"
+        },
+        {
+          "src": "assets/video/jewelry/fox-ring.mp4",
+          "poster": "assets/img/work/jewelry/fox-ring-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:05 · có tiếng",
+          "caption": "Nhẫn Cáo"
+        },
+        {
+          "src": "assets/video/jewelry/koi-ring.mp4",
+          "poster": "assets/img/work/jewelry/koi-ring-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:05 · có tiếng",
+          "caption": "Nhẫn Cá Koi"
+        },
+        {
+          "src": "assets/video/jewelry/lighthouse.mp4",
+          "poster": "assets/img/work/jewelry/lighthouse-poster.jpg",
+          "ratio": "2/3",
+          "mode": "full",
+          "badge": "0:10",
+          "caption": "Hải đăng"
+        },
+        {
+          "src": "assets/video/jewelry/lotus-pendant.mp4",
+          "poster": "assets/img/work/jewelry/lotus-pendant-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:05",
+          "caption": "Mặt dây Hoa Sen"
+        },
+        {
+          "src": "assets/video/jewelry/mask.mp4",
+          "poster": "assets/img/work/jewelry/mask-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:15 · có tiếng",
+          "caption": "Mặt nạ"
+        },
+        {
+          "src": "assets/video/jewelry/monsters.mp4",
+          "poster": "assets/img/work/jewelry/monsters-poster.jpg",
+          "ratio": "2/3",
+          "mode": "full",
+          "badge": "0:15",
+          "caption": "Monsters"
+        },
+        {
+          "src": "assets/video/jewelry/oroboros.mp4",
+          "poster": "assets/img/work/jewelry/oroboros-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:11 · có tiếng",
+          "caption": "Ouroboros"
+        },
+        {
+          "src": "assets/video/jewelry/over-the-mountain.mp4",
+          "poster": "assets/img/work/jewelry/over-the-mountain-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:07",
+          "caption": "Over The Mountain"
+        },
+        {
+          "src": "assets/video/jewelry/peak.mp4",
+          "poster": "assets/img/work/jewelry/peak-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:05",
+          "caption": "Peak"
+        },
+        {
+          "src": "assets/video/jewelry/revamped-curvy.mp4",
+          "poster": "assets/img/work/jewelry/revamped-curvy-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:10",
+          "caption": "Revamped Curvy"
+        },
+        {
+          "src": "assets/video/jewelry/skull-ring.mp4",
+          "poster": "assets/img/work/jewelry/skull-ring-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:10 · có tiếng",
+          "caption": "Nhẫn Đầu Lâu"
+        },
+        {
+          "src": "assets/video/jewelry/sphynx-comp.mp4",
+          "poster": "assets/img/work/jewelry/sphynx-comp-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:05",
+          "caption": "Sphynx"
+        },
+        {
+          "src": "assets/video/jewelry/sun-ring.mp4",
+          "poster": "assets/img/work/jewelry/sun-ring-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:04 · có tiếng",
+          "caption": "Nhẫn Mặt Trời"
+        },
+        {
+          "src": "assets/video/jewelry/timelapse.mp4",
+          "poster": "assets/img/work/jewelry/timelapse-poster.jpg",
+          "ratio": "1/1",
+          "mode": "full",
+          "badge": "0:05",
+          "caption": "Timelapse"
+        },
+        {
+          "src": "assets/video/jewelry/tsunami.mp4",
+          "poster": "assets/img/work/jewelry/tsunami-poster.jpg",
+          "ratio": "4/5",
+          "mode": "full",
+          "badge": "0:05",
+          "caption": "Tsunami"
+        }
+      ]
+    },
+    {
+      "slug": "mic-gramophone",
+      "title": "Mic & Gramophone's Little Adventures",
+      "cat": "character",
+      "catLabel": "Character",
+      "year": "2025",
+      "form": "Animation ngắn",
+      "software": [
+        "Blender",
+        "Unreal Engine"
+      ],
+      "tags": [
+        "Character",
+        "Animation",
+        "Blender"
+      ],
+      "cover": "assets/img/work/covers/08-mic-gramophone.jpg",
+      "coverAlt": "Nhân vật micro và máy hát trong phòng khách",
+      "summary": "Hai món đồ trong nhà được giao vai diễn: micro và máy hát, kể một câu chuyện nhỏ trong căn phòng khách.",
+      "intro": "Một chiếc micro và một chiếc máy hát — hai món đồ vô tri được giao vai. Không có kịch bản dài, chỉ có một ngày trong đời chúng, và mình phải làm cho chúng có cảm xúc.",
+      "body": [
+        "Đồ vật làm nhân vật khó ở chỗ không có khuôn mặt để diễn. Biểu cảm phải đến từ tư thế, độ nghiêng và nhịp chuyển động — nghiêng 5 độ là 'ngại', nghiêng 15 độ là 'đang giận'. Mình giữ silhouette gốc của hai món đồ, chỉ thêm chi tiết nhỏ vừa đủ để chúng có tính người.",
+        "Rig trong Blender, dựng hình trước rồi mới nghĩ tới diễn hoạt — sửa hình sau khi rig xong là cách nhanh nhất để tự làm khổ mình. Sau đó đưa cảnh sang Unreal Engine để dựng bối cảnh và ánh sáng ấm của căn phòng.",
+        "Đoạn phim dài gần hai phút, đi qua bốn bối cảnh: bữa picnic ở Golden Gate, toa tàu, phòng khách có cây đàn, và căn nhà Nhật lúc hoàng hôn. Ngắn thôi, nhưng đủ để hai món đồ có một ngày dài."
+      ],
+      "gallery": [],
+      "coverRaw": "assets/img/work/mic-gramophone.jpg",
+      "videos": [
+        {
+          "src": "assets/video/mic-gramophone/little-adventures.mp4",
+          "poster": "assets/img/work/mic-gramophone/little-adventures-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "1:45 · có tiếng",
+          "caption": "Phim ngắn — Mic và Gramophone"
+        }
+      ]
+    },
+    {
+      "slug": "medic-frog",
+      "title": "Medic Frog",
+      "cat": "character",
+      "catLabel": "Character",
+      "year": "2025",
+      "form": "Nhân vật có rig · bộ ảnh",
+      "software": [
+        "Blender",
+        "Substance 3D Painter"
+      ],
+      "tags": [
+        "Character",
+        "Stylized",
+        "Rigging"
+      ],
+      "cover": "assets/img/work/covers/09-medic-frog.jpg",
+      "coverAlt": "Nhân vật chú ếch y tế stylized",
+      "summary": "Chú ếch y tế stylized: đầu to, thân nhỏ, phụ kiện đọc ra nghề từ xa — sculpt, texture, rig, rồi đặt vào pose.",
+      "intro": "Nhân vật stylized sống nhờ hình khối lớn. Medic Frog ra đời để thử đúng chuyện đó: nhìn từ xa, chưa thấy mặt, vẫn phải biết nó là ếch và là y tá.",
+      "body": [
+        "Đầu to, thân nhỏ, phụ kiện rõ ràng để đọc nghề ngay từ xa. Bài kiểm tra mình tự đặt ra: thu nhỏ hình xuống chỉ còn một vệt màu — nếu vẫn nhận ra nhân vật là đạt.",
+        "Sculpt và retopo trong Blender, texture trong Substance 3D Painter. Phần biểu cảm khuôn mặt làm sau cùng, vì mặt ếch rất dễ trượt sang đáng sợ — mình chỉnh cho tới khi nó buồn cười mà vẫn dễ thương.",
+        "Cuối cùng là rig để nhân vật vào được tư thế động. Bộ ảnh dưới đây có cả viewport lẫn bản render, để thấy phần nào là form và phần nào là chất liệu — hai thứ đôi khi hay cãi nhau."
+      ],
+      "gallery": [],
+      "coverRaw": "assets/img/work/medic-frog.jpg"
+    },
+    {
+      "slug": "megas-xlr",
+      "title": "Megas X.L.R",
+      "cat": "character",
+      "catLabel": "Hard-surface",
+      "year": "2025",
+      "form": "Bộ ảnh render · 6 góc nhìn",
+      "software": [
+        "Blender",
+        "Substance 3D Painter"
+      ],
+      "tags": [
+        "Hard-surface",
+        "Fanart",
+        "Mech"
+      ],
+      "cover": "assets/img/work/covers/10-megas-xlr.jpg",
+      "coverAlt": "Cỗ máy Megas XLR đứng giữa cánh đồng",
+      "summary": "Fan art Megas XLR: giữ tỉ lệ hoạt hình của bản gốc, thêm panel line và sơn cũ — kèm sáu góc nhìn có texture và solid.",
+      "intro": "Fan art cỗ máy Megas XLR — giữ tinh thần hoạt hình gốc nhưng dựng ở chất lượng render cao, với đầy đủ panel, ốc và vết sơn cũ.",
+      "body": [
+        "Bài toán của hard-surface là làm sao để một khối máy khổng lồ vẫn giữ được tỉ lệ hoạt hình: đầu to, tay dài, chân ngắn. Giữ nguyên mấy đặc điểm đó trước, rồi mới thêm chi tiết kỹ thuật — ốc, khe tản nhiệt, panel line — để bề mặt không bị phẳng.",
+        "Chất liệu paint theo hướng sơn công nghiệp đã bạc màu: xanh và đỏ nhạt dần ở cạnh, gỉ sét tập trung ở khớp và chân. Vết cũ phải có lý do — chỗ nào hay va chạm thì mòn trước, không rải đều cho đẹp hình.",
+        "Sáu góc nhìn, mỗi góc hai phiên bản có texture và solid, để đối chiếu hình khối. Kèm một đoạn animation ngắn của cỗ máy — chủ yếu để chứng minh là nó không phải tượng."
+      ],
+      "gallery": [
+        {
+          "src": "assets/img/work/megas-xl/02.jpg",
+          "caption": "Chính diện — texture",
+          "alt": "Megas XLR — chính diện có texture"
+        },
+        {
+          "src": "assets/img/work/megas-xl/04.jpg",
+          "caption": "Mặt sau — texture",
+          "alt": "Megas XLR — mặt sau có texture"
+        },
+        {
+          "src": "assets/img/work/megas-xl/06.jpg",
+          "caption": "Mặt hông — texture",
+          "alt": "Megas XLR — mặt hông có texture"
+        },
+        {
+          "src": "assets/img/work/megas-xl/03.jpg",
+          "caption": "Chính diện — solid",
+          "alt": "Megas XLR — chính diện solid"
+        },
+        {
+          "src": "assets/img/work/megas-xl/05.jpg",
+          "caption": "Mặt sau — solid",
+          "alt": "Megas XLR — mặt sau solid"
+        },
+        {
+          "src": "assets/img/work/megas-xl/11.jpg",
+          "caption": "Mặt hông — solid",
+          "alt": "Megas XLR — mặt hông solid"
+        }
+      ],
+      "coverRaw": "assets/img/work/raw/megas-xlr.jpg",
+      "videos": [
+        {
+          "src": "assets/video/megas-xl/megas-original.mp4",
+          "poster": "assets/img/work/megas-xl/megas-loop-poster.jpg",
+          "ratio": "1/1",
+          "mode": "full",
+          "badge": "0:15 · có tiếng",
+          "caption": "Turnaround — bản 720p gốc"
+        }
+      ]
+    },
+    {
+      "slug": "rhaast-scythe",
+      "title": "Rhaast — The Darkin Scythe",
+      "cat": "props",
+      "catLabel": "Prop",
+      "year": "2024",
+      "form": "Bộ ảnh render · bản đồ texture",
+      "software": [
+        "Blender",
+        "Substance 3D Painter"
+      ],
+      "tags": [
+        "Props",
+        "Weapon",
+        "Hard-surface"
+      ],
+      "cover": "assets/img/work/covers/11-rhaast-scythe.jpg",
+      "coverAlt": "Vũ khí Rhaast — Darkin Scythe",
+      "summary": "Rhaast — Darkin Scythe của Liên Minh Huyền Thoại: kim loại xỉn, vết chém, lõi phát sáng đỏ, kèm bộ bản đồ texture.",
+      "intro": "Dựng lại Rhaast, thanh lưỡi hái Darkin trong Liên Minh Huyền Thoại. Trọng tâm là hai thứ đối lập nằm chung một cán: kim loại đã qua sử dụng và phần lõi phát sáng.",
+      "body": [
+        "Vũ khí này có hai cực: phần kim loại nặng, xỉn màu, đầy vết chém và gỉ; phần lõi đỏ tươi như vừa được ai đó nạp năng lượng. Mình dựng hình khối trước, chốt tỉ lệ lưỡi và chuôi, rồi mới đi vào texture — đổi hình sau khi texture xong là tự sát.",
+        "Bộ ảnh dưới đây là các bản đồ xuất ra để kiểm tra chất liệu: diffuse, height, metallic, roughness và normal. Nhìn riêng từng bản đồ là cách nhanh nhất để phát hiện chỗ bề mặt còn phẳng hoặc chi tiết bị lặp — nhìn render tổng thể thì mắt thường bỏ qua hết.",
+        "Loại vũ khí này cũng không cho phép 'đẹp vừa phải': người xem đã quen nó trong game, lệch một chi tiết là nhận ra ngay. Nên phần lớn thời gian là soát lại, không phải dựng mới."
+      ],
+      "gallery": [
+        {
+          "src": "assets/img/work/rhaast/01.jpg",
+          "caption": "Diffuse",
+          "alt": "Rhaast — bản đồ diffuse"
+        },
+        {
+          "src": "assets/img/work/rhaast/02.jpg",
+          "caption": "Height",
+          "alt": "Rhaast — bản đồ height"
+        },
+        {
+          "src": "assets/img/work/rhaast/03.jpg",
+          "caption": "Metallic",
+          "alt": "Rhaast — bản đồ metallic"
+        },
+        {
+          "src": "assets/img/work/rhaast/04.jpg",
+          "caption": "Roughness",
+          "alt": "Rhaast — bản đồ roughness"
+        },
+        {
+          "src": "assets/img/work/rhaast/05.jpg",
+          "caption": "Normal",
+          "alt": "Rhaast — bản đồ normal"
+        }
+      ],
+      "coverRaw": "assets/img/work/rhaast.jpg"
+    },
+    {
+      "slug": "audio-visualization",
+      "title": "Audio Visualization Experiment",
+      "cat": "motion",
+      "catLabel": "Motion",
+      "year": "2025",
+      "form": "Video hoàn chỉnh · 4:58",
+      "software": [
+        "Blender",
+        "Unreal Engine 5"
+      ],
+      "tags": [
+        "Motion",
+        "Audio-reactive",
+        "Experiment"
+      ],
+      "cover": "assets/img/work/covers/12-audio-visualization.jpg",
+      "coverAlt": "Thử nghiệm audio visualization — khối hình phát sáng",
+      "summary": "Thử nghiệm: cho dữ liệu âm thanh điều khiển hình khối 3D — đổi nhạc là có kết quả khác, không cần keyframe.",
+      "intro": "Một thử nghiệm nhỏ: lấy dữ liệu âm thanh làm đầu vào cho hình ảnh 3D, để hình dạng và ánh sáng chạy theo nhịp nhạc thay vì theo keyframe thủ công.",
+      "body": [
+        "Ý tưởng là để bài nhạc tự 'vẽ' hình: biên độ và tần số quyết định kích thước khối, độ sáng và tốc độ biến dạng. Nhờ vậy mỗi lần đổi nhạc là có một kết quả khác, không phải làm lại animation từ đầu.",
+        "Dựng trong Blender, đưa sang Unreal Engine để render real-time rồi xuất thành video hoàn chỉnh — bản dưới đây tên Find Myself, dài gần năm phút. Nghe thì gọn, nhưng phần lớn thời gian là chỉnh ngưỡng: nhạy quá thì hình giật như mất sóng, chậm quá thì thành đèn ngủ.",
+        "Đây không phải sản phẩm thương mại — nó là chỗ mình thử những thứ chưa chắc dùng được ở dự án thật. Nhưng cũng chính là lý do nên làm: có những mẹo chỉ lộ ra khi không ai đặt hạn."
+      ],
+      "gallery": [],
+      "coverRaw": "assets/img/work/audio-viz.jpg",
+      "videos": [
+        {
+          "src": "assets/video/audio-visualization/find-myself.mp4",
+          "poster": "assets/img/work/audio-visualization/find-myself-poster.jpg",
+          "ratio": "16/9",
+          "mode": "full",
+          "badge": "4:58 · có tiếng",
+          "caption": "Find Myself — bản hoàn chỉnh"
+        }
+      ]
+    },
+    {
+      "slug": "three-wise-men",
+      "title": "3 Wise Men",
+      "cat": "motion",
+      "catLabel": "Animation",
+      "year": "2024",
+      "form": "Animation ngắn",
+      "software": [
+        "Blender",
+        "Unreal Engine"
+      ],
+      "tags": [
+        "Animation",
+        "Short",
+        "Blender"
+      ],
+      "cover": "assets/img/work/covers/13-three-wise-men.jpg",
+      "coverAlt": "Ba nhân vật trong đoạn animation 3 Wise Men",
+      "summary": "Ba nhân vật trong một khung hình: dàn cảnh, phân vai bằng ánh sáng, diễn hoạt và render.",
+      "intro": "Ba nhân vật, một khung hình, và một câu hỏi: làm sao để người xem biết ai đang nói mà không cần ai nói gì?",
+      "body": [
+        "Bài học lớn nhất của cảnh nhiều nhân vật là thứ tự đọc: ai là người nói, ai là người nghe, và mắt người xem nên đi từ đâu tới đâu. Mình dùng ánh sáng và độ sáng tối để phân vai — nhân vật chính được tách khỏi nền bằng một nguồn sáng riêng.",
+        "Ba nhân vật cũng là ba tốc độ diễn khác nhau: một người dẫn, một người phản ứng, một người chỉ ngồi đó và vẫn phải có lý do để ở trong khung. Cái khó là không ai được phép 'đứng chờ tới cảnh của mình'.",
+        "Dàn cảnh và diễn hoạt trong Blender, ánh sáng và render trong Unreal Engine. Đoạn phim ngắn, nhưng là bài tập mình xem lại nhiều nhất mỗi khi phải làm cảnh đông người."
+      ],
+      "gallery": [],
+      "coverRaw": "assets/img/work/three-wise-men.jpg"
+    },
+    {
+      "slug": "mechanic",
+      "title": "Mechanic",
+      "cat": "character",
+      "catLabel": "Character",
+      "year": "2026",
+      "form": "Character · rig + animation test",
+      "software": [
+        "Blender"
+      ],
+      "tags": [
+        "Character",
+        "Rigging",
+        "Animation"
+      ],
+      "cover": "assets/img/work/covers/14-mechanic.jpg",
+      "coverRaw": "assets/img/work/raw/mechanic.jpg",
+      "coverAlt": "Nhân vật nữ mặc bộ đồ công nhân — bản render có texture",
+      "summary": "Nhân vật nữ stylized trong bộ đồ công nhân: sculpt, texture, rig rồi kiểm tra bằng walk cycle và pose nghỉ — kèm clay và wireframe.",
+      "intro": "Một bài luyện về nhân vật người: dựng khối lớn, làm bộ đồ công nhân có chi tiết may, rig rồi diễn hoạt thử. Mục tiêu là silhouette đọc được ở mọi góc và form không bị chảy khi vào pose.",
+      "body": [
+        "Thứ tự làm: tỉ lệ và silhouette trước, khối lớn sau, rồi mới tới chi tiết — nếp vải trên bộ đồ, khoá kéo, phù hiệu trên vai. Phần đầu tách riêng để chỉnh biểu cảm nhanh mà không phải động vào toàn bộ lưới.",
+        "Ba headshot là ba trạng thái của cùng một model: bản có texture, bản clay để soi form, và bản wireframe để kiểm tra mật độ lưới — nhất là quanh mắt, miệng và cổ áo, chỗ lỗi thường lộ ra khi render.",
+        "Hai clip Walking và Resting để kiểm tra rig: bàn chân không trượt, vai và hông giữ đúng nhịp, còn ở pose nghỉ thì trọng lượng dồn đúng chân trụ. Nhìn thì đơn giản — nhưng đây đúng là chỗ mà mọi bộ rig lộ nguyên hình."
+      ],
+      "gallery": [
+        {
+          "src": "assets/img/work/mechanic/02.jpg",
+          "caption": "Clay render",
+          "alt": "Mechanic — clay render"
+        },
+        {
+          "src": "assets/img/work/mechanic/03.jpg",
+          "caption": "Wireframe",
+          "alt": "Mechanic — wireframe"
+        }
+      ],
+      "videos": [
+        {
+          "src": "assets/video/mechanic/walk-original.mp4",
+          "poster": "assets/img/work/mechanic/walk-poster.jpg",
+          "ratio": "3/4",
+          "mode": "full",
+          "badge": "0:05",
+          "caption": "Walking — bản gốc"
+        },
+        {
+          "src": "assets/video/mechanic/rest-original.mp4",
+          "poster": "assets/img/work/mechanic/rest-poster.jpg",
+          "ratio": "3/4",
+          "mode": "full",
+          "badge": "0:05",
+          "caption": "Resting — bản gốc"
+        }
+      ]
+    }
+  ]
+}
