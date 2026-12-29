@@ -53,6 +53,28 @@ Mở <http://localhost:8000>.
 
 ---
 
+## 2b. Làm việc ở session / máy khác
+
+Repo này **tự chứa đủ** để một session mới (hoặc máy khác, hoặc một AI agent khác) mở lên là chạy
+được ngay — không cần hỏi lại gì:
+
+```bash
+git clone https://github.com/chupentamhanh/Absolute_Website_Portfolio.git
+cd Absolute_Website_Portfolio
+./tools/preview.sh          # macOS/Linux  ·  Windows: tools\preview.bat
+# hoặc: python3 -m http.server 8000 --bind 0.0.0.0
+```
+
+- **`AGENTS.md`** — hướng dẫn dành cho AI agent/session mới: cách chạy preview, quy tắc nội dung,
+  ngân sách dung lượng, cách nén video, cách kiểm tra, cách deploy. Đưa session mới đọc file này
+  là nó làm đúng ngay từ đầu.
+- **`HUONG-DAN.md`** — nhật ký 30 vòng làm việc: vì sao mỗi thứ lại như hiện tại.
+- Nếu làm trong sandbox có preview (như Arena): nhớ chạy server với `--bind 0.0.0.0` và để process
+  chạy nền, rồi mở bằng URL preview của nền tảng.
+- Sau khi sửa xong: `git add . && git commit -m "…" && git push` → GitHub Pages tự cập nhật sau ~1 phút.
+
+---
+
 ## 3. Sửa nội dung (chữ, ảnh, video)
 
 **Mọi thứ thuộc về dự án nằm trong `data/projects.json`.** Mỗi dự án là một object:

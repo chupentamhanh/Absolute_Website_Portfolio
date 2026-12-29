@@ -1048,3 +1048,21 @@ Arena không có connector GitHub, nên dùng **SSH deploy key** của repo (kh�
   trong **Settings → Deploy keys**. Muốn giữ để lần sau mình đẩy tiếp thì để nguyên.
 - Repo đang **private**: GitHub Pages chỉ miễn phí với repo public, nên hoặc chuyển public
   (Settings → General → Danger zone → Change visibility) hoặc nối Netlify với repo private để có link riêng.
+
+---
+
+## 30. Làm việc ở session khác / máy khác (29/12/2026)
+
+GitHub Pages đã bật và chạy: **https://chupentamhanh.github.io/Absolute_Website_Portfolio/**
+(kiểm tra ngày 29/12: trang chủ, 12 trang dự án, `styles.css`, và cả clip 7,9 MB đều trả về 200).
+
+Để mở session mới mà vẫn preview được như session này, repo đã có thêm:
+- **`AGENTS.md`** — hướng dẫn cho AI agent: chạy preview thế nào (bind `0.0.0.0`, chạy nền), sửa
+  `data/projects.json` rồi `build-pages.py`, ràng buộc nội dung (lời mở đầu + mô tả chi tiết, mỗi ảnh
+  một lần, CV 3 trang), ngân sách < 50 MB / < 10 MB mỗi file, cách nén video, cách QA, cách deploy.
+  Một session mới chỉ cần đọc file này là làm đúng.
+- **`tools/preview.sh`** (macOS/Linux) và **`tools/preview.bat`** (Windows) — một lệnh là có server
+  ở `http://localhost:8000`, tự in thêm địa chỉ LAN để mở trên điện thoại cùng wifi.
+- README thêm mục **2b** tóm tắt đúng 3 bước: clone → chạy preview → push.
+
+Đã thử `tools/preview.sh` với cổng 8040: trả về 200, in đúng địa chỉ. Đã commit và push.
