@@ -66,7 +66,12 @@
           "badge": "0:25 · có tiếng",
           "caption": "New Walk Cycle Unlocked — bản dựng cho TikTok"
         }
-      ]
+      ],
+      "model": "assets/models/fursona-oc.glb",
+      "modelPoster": "assets/models/fursona-oc-poster.jpg",
+      "orbit": "25deg 74deg 70%",
+      "exposure": "1.15",
+      "modelNote": "Mô hình thật trong trình duyệt: kéo để xoay, cuộn để zoom, hai ngón để di chuyển. Bản gốc 300 MB, ở đây nén còn 2,4 MB."
     },
     {
       "slug": "mystery-shack",

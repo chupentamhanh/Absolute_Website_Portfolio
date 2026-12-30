@@ -916,7 +916,7 @@ img, video, model-viewer { max-width: 100%; }
   .case-head__title { font-size: clamp(24px, 3.4vw, 40px); }
   .case-cover { margin-top: 18px; }
   .case-cover img { max-height: 72vh; }
-  .case-model model-viewer { height: 70vh; }
+  .case-model model-viewer { height: min(52vh, 400px); }
   .lightbox__img { max-height: 92vh; }
   .nav.is-open .nav__links { max-height: calc(100dvh - 96px); overflow-y: auto; }
   .cv-hero { padding-top: 12px; }
@@ -1911,6 +1911,11 @@ a:hover > .brass-corners::after,
 .work-card__cover::after {
   opacity: 0;
   transition: opacity 0.45s var(--ease);
+}
+
+/* Khối 3D trên điện thoại dọc: hạ chiều cao để mô hình ngang không bị cắt --- */
+@media (max-width: 700px) and (orientation: portrait) {
+  .case-model model-viewer { height: min(50vh, 380px); }
 }
 
 /* ---------------- màn hình nhỏ: giảm chi tiết ---------------- */

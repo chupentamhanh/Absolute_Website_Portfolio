@@ -1086,3 +1086,42 @@ từ 4:5 xuống 1:1 khi xuất.** Tỉ lệ 1,25 chính là hệ số 1350 ÷ 1
 960×960) vẫn đang bị nén dẹp 1,25×. Hai cách: (a) nhờ chủ dự án xuất lại montage đúng 4:5 từ project
 — chất lượng tốt nhất; (b) mình kéo giãn dọc 1,25× từ master 1080×1080 → 768×960 cho khớp 16 clip
 còn lại — nhanh nhưng chi tiết dọc phải nội suy. `timelapse.mp4` (960×960) là master vuông thật, không lỗi.
+
+---
+
+## 33. Nhúng model 3D thật (OC.glb) vào dự án Fursona (v35 — 30/12/2026)
+
+Yêu cầu: đưa model **OC.glb** (Drive, 30/12/2026) vào trang dự án *I Tried To Create A Fursona*.
+
+### Số liệu gốc
+| | |
+|---|---|
+| File gốc | `OC.glb` — **300,1 MB** (314.653.396 byte), glTF binary do Blender I/O 5.2.39 xuất |
+| Cấu trúc | 67 mesh · 252 node · 6 material · 1 skin (có rig) · **0 animation** · 146.511 vertex |
+| Nguồn phình | **15 ảnh PNG chiếm 293,6 MB** (normal map 4K: Body 52,7 MB; ExoSkel_Joints 41,3 MB…) — hình học chỉ 6,4 MB |
+
+### Cách nén (gltf-transform CLI 4.5.1, chạy bằng `npx`)
+```bash
+# 1) bỏ node "Text" (chữ 3D nằm rời bên phải, X 307..819) làm khung bao phình → mô hình bị thu nhỏ
+python3 strip.py OC.glb A_raw.glb Text
+# 2) nén: Draco cho hình học + WebP cho texture, cạnh dài 1024, KHÔNG simplify (giữ nguyên lưới)
+npx @gltf-transform/cli optimize A_raw.glb fursona-oc.glb \
+  --compress draco --texture-compress webp --texture-size 1024 --simplify false
+```
+**300,1 MB → 2,4 MB** (nhỏ đi 125 lần). Extension: `KHR_draco_mesh_compression` + `EXT_texture_webp`
+— model-viewer giải mã sẵn cả hai, đã kiểm tra phát được trên Chromium.
+
+### Những gì đã sửa trong site
+- `assets/models/fursona-oc.glb` (2,4 MB) + `assets/models/fursona-oc-poster.jpg` (32 KB, 1200×675).
+  **Poster được render từ chính model** (không dùng lại ảnh bìa) để giữ luật "một ảnh chỉ xuất hiện một lần".
+- `tools/build-pages.py`: khối `<model-viewer>` nâng cấp —
+  `loading="lazy"` (chỉ tải khi cuộn tới), poster riêng qua key `modelPoster`, `exposure`/`orbit`/
+  `modelNote` đọc từ JSON, và `data-orbit-wide` / `data-orbit-narrow` cho hai khổ màn hình.
+- `app.js` mục 7b: màn hình < 720 px tự nới camera lên 104% để không cắt hai tay (mô hình T-pose rất ngang).
+- `styles.css`: điện thoại dọc → khối 3D cao `min(50vh, 380px)` thay vì 70vh.
+- `data/projects.json` (fursona): `model`, `modelPoster`, `orbit="25deg 74deg 70%"`, `exposure="1.15"`.
+
+### Lưu ý
+- Đã **bỏ object `Text`** trong cảnh (chữ 3D nằm ngang, cách nhân vật 300–800 đơn vị) — nếu cần giữ, nói để xuất lại.
+- `Root` là **bộ xương/rig**: bỏ đi thì model không load được (đã thử) → tuyệt đối giữ.
+- Không đụng tới ảnh bìa/video của dự án; trang khác không tải thêm byte nào (thư viện + model chỉ nạp ở trang Fursona).
