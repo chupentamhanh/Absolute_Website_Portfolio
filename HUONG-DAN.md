@@ -24,7 +24,8 @@ site/
 ├── favicon.png
 ├── apple-touch-icon.png
 ├── vendor/
-│   └── model-viewer.min.js ← Thư viện xem mô hình 3D (chỉ nạp khi dự án có file .glb)
+│   ├── three/              ← three.js 0.160 tự bundle (viewer 3D, không CDN)
+│   └── …
 └── assets/
     ├── img/
     │   ├── avatar.jpg        ← ảnh chân dung (cắt từ CV)
@@ -1184,3 +1185,69 @@ vì đang rải CV, nhà tuyển dụng đọc thành "freelance full-time" là 
 **Nguyên tắc giữ lại:** thông tin *năng lực* (làm được freelance/outsourcing/in-house) vẫn còn,
 chỉ bỏ phần *trạng thái* (đang nhận, sẵn sàng, phản hồi 24h). `V` lên **37** để trình duyệt lấy CSS mới.
 CV PDF xuất lại: vẫn đúng 3 trang A4.
+
+---
+
+## 36. Đổi model Fursona sang bản mới (có animation) (v38 — 30/12/2026)
+
+File Drive gửi lại là **một model khác hẳn** bản cũ, không phải bản cập nhật nhỏ:
+
+| | Bản cũ (v35) | Bản mới (v38) |
+|---|---|---|
+| Dung lượng gốc | 314.653.396 B | **315.635.080 B** |
+| Sau khi nén | 2,42 MB | **2,78 MB** (Draco + WebP 1024) |
+| Nội dung | 146.511 đỉnh, 0 animation | 146.071 đỉnh, 66 mesh, 6 material, 293,6 MB texture |
+| Rig / animation | có rig, không có clip | 1 rig + **1 clip "Scene" 10 giây, 598 kênh** |
+| Node gốc | `Scene` | `Badger` (node `Text` cũ đã bị xoá) |
+
+Lệnh nén (giữ animation + rig, không simplify):
+
+```
+npx @gltf-transform/cli@4.5.1 optimize OC2.glb OC2-web.glb \
+  --compress draco --texture-compress webp --texture-size 1024 --simplify false
+```
+
+### Code thêm trong `assets/js/model-3d.js`
+- `AnimationMixer` + `mixer.clipAction(clip).setLoop(LoopRepeat)` — clip tự phát; khi khối ra khỏi
+  khung nhìn thì `renderer.setAnimationLoop(null)` (dừng vẽ, tiết kiệm pin), quay lại thì chạy tiếp.
+- `prefers-reduced-motion` → mixer đứng ở t = 0, không tự xoay (vẫn xem được 3 chế độ).
+- `applyRootFix()` — **bù chuyển động gốc**: clip này làm cả nhân vật trôi ~300 đơn vị theo trục z
+  (đi bộ có root motion), để nguyên thì sau ~4 giây nhân vật đi ra khỏi khung. Cách xử lý: mỗi khung
+  hình giữ xương `Pelvis` đứng yên theo phương ngang (bỏ thành phần y để vẫn nhún tự nhiên).
+- `collectSamples()` + `extentOfSamples()` — lấy mẫu đỉnh thật (có `applyBoneTransform`) ở 4 thời điểm
+  của clip, rồi canh camera theo **4 hướng xoay**, mục tiêu model chiếm 0,84 khung.
+- Poster mới cắt từ chính model mới (1200×675, 46 KB) bằng cùng đoạn code canh camera → lúc poster
+  mờ đi không bị "nhảy" khung.
+
+### Sáu lỗi đã gặp (quan trọng, đừng lặp lại)
+1. **File JS bị hỏng cú pháp** (nhiều lần vá chồng lên nhau → thừa/thiếu ngoặc). Trình duyệt báo
+   `Unexpected end of input`, cả module không chạy, poster không bao giờ ẩn — mà triệu chứng y như
+   "model quá nặng". Từ giờ: `node --check` (đổi tên thành `.mjs`) **trước khi** mở trình duyệt test.
+2. **`placeCamera()` không quay camera**: chỉ đổi `camera.position` mà không `camera.lookAt(tâm)` →
+   hướng nhìn vẫn là hướng cũ, mọi phép đo độ chiếm khung sai, bán kính camera chạy tới 8 triệu đơn vị.
+3. **Gọi `controls.update()` trong vòng đo**: OrbitControls có damping + autoRotate nên mỗi lần gọi lại
+   xê dịch camera → số đo của 8 hướng không còn so sánh được. Giờ `placeCamera(..., sync=false)` khi đo,
+   chỉ đồng bộ controls ở lần đặt cuối.
+4. **Canh theo mặt cầu bao quá rộng**: model "dày" (229 đơn vị chiều sâu) nên mặt cầu bao lớn, model
+   chỉ chiếm ~20% khung. Giờ canh bằng cách chiếu mẫu đỉnh thật.
+5. **Root motion** (xem `applyRootFix()` ở trên).
+6. **`Box3.setFromObject()` bỏ qua skinning** + `SkinnedMesh.computeBoundingBox()` chỉ đúng khi
+   `skeleton.update()` đã được gọi tay (renderer mới là nơi cập nhật ma trận xương).
+
+Ngoài ra: ảnh chụp màn hình có "bóng ma" model lặp lại chỉ là **lỗi chụp** của SwiftShader khi
+animation đang chạy — muốn ảnh sạch thì `renderer.setAnimationLoop(null)` rồi `renderer.render()` một
+khung trước khi chụp.
+
+### Kiểm tra sau khi đổi
+| Hạng mục | Kết quả |
+|---|---|
+| Poster ẩn sau khi tải (máy test SwiftShader) | ~1,4 giây |
+| Model có chạy animation | có (2 khung hình khác nhau) |
+| 3 chế độ Textured / Solid / Wireframe | đúng, `aria-pressed` đổi theo |
+| `prefers-reduced-motion: reduce` | model đứng yên, không tự xoay |
+| Trình duyệt tắt JS | poster vẫn hiện đủ |
+| Tràn ngang trên mobile 390px | 0 |
+| `tools/qa_sweep.py` | 15 trang / 45 lượt tải, 0 lỗi 404, 0 tràn, 0 lỗi JS |
+| Dung lượng | model 2,78 MB + poster 46 KB (bản gốc 315 MB không đưa lên web) |
+
+`V` lên **38** để trình duyệt/CDN lấy model + JS mới (GitHub Pages cache 10 phút).
