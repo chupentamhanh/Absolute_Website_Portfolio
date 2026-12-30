@@ -1159,3 +1159,28 @@ three.js tự viết** — vẫn bundle local, không CDN.
 Thêm: khung chiếu được đo bằng cách **lấy mẫu đỉnh thật** của mesh (có `applyBoneTransform`) thay vì
 chiếu 8 góc hộp bao — chính xác hơn hẳn. Model chỉ tải khi khối sắp vào khung nhìn (IntersectionObserver),
 poster hiện trong lúc tải, tôn trọng `prefers-reduced-motion` (tắt tự xoay).
+
+---
+
+## 35. Bỏ trạng thái "đang nhận việc" + dòng ghi chú dưới khối 3D (v37 — 30/12/2026)
+
+Hai yêu cầu: (1) bỏ dòng ghi chú dưới mô hình 3D; (2) bỏ mọi trạng thái "đang nhận việc" —
+vì đang rải CV, nhà tuyển dụng đọc thành "freelance full-time" là bất lợi.
+
+### Đã xoá / sửa
+| Chỗ | Trước | Sau |
+|---|---|---|
+| Hero · eyebrow | Hà Nội · 8 năm làm nghề · **Nhận freelance** | Hà Nội · 8 năm làm nghề |
+| Hero · badge | ● **Đang nhận job** (kèm chấm vàng nhấp nháy) | *bỏ hẳn*, còn 2 badge phần mềm |
+| Spec sheet · đầu bảng | ● **Đang nhận việc · phản hồi trong 24 giờ** | *bỏ hẳn* |
+| `cv.html` · phần giới thiệu | "…**Đang nhận thêm** freelance/outsourcing ngoài công việc hiện tại." | chỉ còn câu về chuẩn chất lượng |
+| About (index) | "**Hiện mình nhận** freelance, outsourcing và in-house." | "Mình **làm cả ba kiểu hợp tác**: freelance, outsourcing và in-house." |
+| Footer (index) | "**Nhận** freelance, outsourcing và in-house." | "Freelance · Outsourcing · In-house." |
+| CTA (projects) | "Mình **nhận** freelance, outsourcing và in-house…" | "Mình **làm** freelance, outsourcing và in-house…" |
+| `og:description` | "…**Nhận** freelance, outsourcing và in-house." | "…Freelance, outsourcing và in-house." |
+| Khối 3D | `<p class="case-model__hint">Mô hình thật trong trình duyệt… 300 MB → 2,4 MB.</p>` | *bỏ hẳn* (key `modelNote` cũng bỏ khỏi JSON) |
+| CSS | `.case-model__hint`, `.spec-head__status`, `.status-dot`, `.badge__dot` | xoá 5 rule không còn dùng |
+
+**Nguyên tắc giữ lại:** thông tin *năng lực* (làm được freelance/outsourcing/in-house) vẫn còn,
+chỉ bỏ phần *trạng thái* (đang nhận, sẵn sàng, phản hồi 24h). `V` lên **37** để trình duyệt lấy CSS mới.
+CV PDF xuất lại: vẫn đúng 3 trang A4.
