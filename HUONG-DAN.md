@@ -1277,7 +1277,7 @@ Yêu cầu: chữ trên site phải đọc như **người làm nghề viết**,
 | `index.html` (viết tay) | tiêu đề hero, đoạn dẫn hero, tiêu đề + 3 mô tả thẻ dự án, ghi chú spec sheet, ghi chú dòng thời gian, 3 đoạn "Về tôi", khối liên hệ |
 | `projects.html` (viết tay) | H1, đoạn dẫn, CTA cuối trang |
 | `cv.html` | 2 đoạn giới thiệu, câu trích cuối, ghi chú liên hệ — **vẫn giữ giọng trang trọng** |
-| `tools/build-pages.py` | `V = "42"` |
+| `tools/build-pages.py` | `V = "43"` |
 
 Giữ nguyên: mọi dữ kiện (năm, phần mềm, hạng mục, công ty, mốc thời gian, học vấn), ba câu nhận diện
 ("một đầu mối duy nhất", "Đẹp là mức tối thiểu.", "đủ chân thực để tin, đủ phong cách để nhớ"),
@@ -1382,7 +1382,7 @@ Ba thẻ này nằm **viết tay trong `index.html`**, không sinh từ `data/pr
 Dự án mini-golf **vẫn còn** trong `projects.html` (sổ dự án) và trong dòng thời gian ở trang chủ —
 chỉ mục Selected work là đổi. Muốn đổi thẻ khác: sửa thẳng `href`, `src`, `alt`, `title`, `year`,
 `work-card__desc`, các `span.tag` trong `index.html`, rồi bump `V`, chạy `build-pages.py`, `qa_sweep.py`,
-sync và push. Lần này `V = 42`, `qa_sweep` **15 trang / 45 lượt tải — 0 lỗi**.
+sync và push. Lần này `V = 43`, `qa_sweep` **15 trang / 45 lượt tải — 0 lỗi**.
 
 Mẹo riêng cho GitHub Pages của repo này: Pages đang ở chế độ **legacy (deploy from branch)** và hàng
 đợi build hay tắc; đừng push thêm để "kích" (mỗi push mới sẽ huỷ build đang chờ). Cách chắc ăn là
