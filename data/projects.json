@@ -768,7 +768,10 @@
           "badge": "0:05",
           "caption": "Resting — bản gốc"
         }
-      ]
+      ],
+      "model": "assets/models/mechanic.glb",
+      "modelNote": "Do sử dụng khối vật liệu của Daz3D nên khi xuất ra glb không hiện texture.",
+      "exposure": "1.0"
     }
   ]
 }

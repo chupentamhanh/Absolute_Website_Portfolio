@@ -17,7 +17,7 @@ import html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "projects.json")
 OUT_DIR = os.path.join(ROOT, "du-an")
-V = "40"  # phiên bản cache-bust cho css/js + ảnh bìa
+V = "41"  # phiên bản cache-bust cho css/js + ảnh bìa
 
 
 def vurl(path: str) -> str:
@@ -154,7 +154,8 @@ def page(p, prev, nxt):
     if model:
         # poster riêng cho khối 3D (nếu có) để không dùng lại ảnh bìa lần thứ hai
         model_poster = (p.get("modelPoster") or p["cover"]).strip()
-        model_note = p.get("modelNote") or "Mô hình thật, xuất từ project — kéo để xoay, cuộn để zoom."
+        model_note = (p.get("modelNote") or "").strip()
+        note_html = f'\n        <p class="m3d__note">{esc(model_note)}</p>' if model_note else ""
         model_section = f"""  <section class="case-model">
     <div class="wrap">
       <div class="m3d" data-m3d
@@ -176,7 +177,7 @@ def page(p, prev, nxt):
             <i aria-hidden="true">◍</i> Solid</button>
           <button type="button" class="m3d__mode" data-mode="wire" aria-pressed="false">
             <i aria-hidden="true">⌗</i> Wireframe</button>
-        </div>
+        </div>{note_html}
       </div>
     </div>
   </section>"""

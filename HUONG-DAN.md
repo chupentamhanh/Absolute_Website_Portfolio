@@ -1277,7 +1277,7 @@ Yêu cầu: chữ trên site phải đọc như **người làm nghề viết**,
 | `index.html` (viết tay) | tiêu đề hero, đoạn dẫn hero, tiêu đề + 3 mô tả thẻ dự án, ghi chú spec sheet, ghi chú dòng thời gian, 3 đoạn "Về tôi", khối liên hệ |
 | `projects.html` (viết tay) | H1, đoạn dẫn, CTA cuối trang |
 | `cv.html` | 2 đoạn giới thiệu, câu trích cuối, ghi chú liên hệ — **vẫn giữ giọng trang trọng** |
-| `tools/build-pages.py` | `V = "40"` |
+| `tools/build-pages.py` | `V = "41"` |
 
 Giữ nguyên: mọi dữ kiện (năm, phần mềm, hạng mục, công ty, mốc thời gian, học vấn), ba câu nhận diện
 ("một đầu mối duy nhất", "Đẹp là mức tối thiểu.", "đủ chân thực để tin, đủ phong cách để nhớ"),
@@ -1339,3 +1339,36 @@ model không bị cắt khi tay chân duỗi ra. Ảnh poster chụp ở mốc 1
 
 Sau khi đổi model: bump `V` trong `tools/build-pages.py`, chạy `build-pages.py`, `qa_sweep.py`, rồi
 mới sync sang `github-export` và push. Lần này `V = 40`, `qa_sweep` **15 trang / 45 lượt tải — 0 lỗi**.
+
+## 39. Model 3D cho trang Mechanic + ghi chú texture
+
+Trang `du-an/mechanic.html` dùng `assets/models/mechanic.glb`. File gốc là `Sexy.glb` (Daz3D) —
+58,2 MB, 20 mesh, **594 xương**, 1 clip 5 giây, **0 texture** trong file.
+
+### Ghi chú dưới khối 3D
+`data/projects.json` có khoá `modelNote`; nếu có, `build-pages.py` in ra `<p class="m3d__note">` ngay
+dưới hàng nút chế độ (CSS ở `styles.css`, mục `.m3d__note`). Hiện chỉ trang Mechanic đặt khoá này:
+
+> Do sử dụng khối vật liệu của Daz3D nên khi xuất ra glb không hiện texture.
+
+### Vì sao phải bỏ morph target trước khi nén
+File gốc mang **350 morph target** (blendshape mặt/thân của Daz) — riêng chỗ này đã ~283 MB dữ liệu
+delta. Nếu để nguyên, `optimize` còn **phình ra 62 MB**. Cách làm đúng:
+
+1. Gỡ `targets` khỏi mọi primitive, gỡ `weights` của mesh, gỡ `extras.targetNames`.
+2. Gỡ các channel animation có `path: "weights"` — **và đánh lại chỉ số `sampler`** của các channel
+   còn lại (bỏ bước này three.js báo `Cannot read properties of undefined (reading 'input')`).
+3. Chạy `prune` → `dedup` → `resample` → `draco`:
+
+```
+npx --yes @gltf-transform/cli@4.5.1 prune     nomorph.glb p1.glb
+npx --yes @gltf-transform/cli@4.5.1 dedup     p1.glb      p2.glb
+npx --yes @gltf-transform/cli@4.5.1 resample  p2.glb      p3.glb
+npx --yes @gltf-transform/cli@4.5.1 draco     p3.glb      mechanic.glb
+```
+
+Kết quả: 58,2 MB → 4,7 MB (sau prune) → **1,44 MB** (sau draco). Clip 5 giây và bộ xương giữ nguyên;
+`--flatten/--join` phải tắt vì model có skin. Ảnh chờ `assets/models/mechanic-poster.jpg` (1200×675,
+25 KB) chụp ở mốc 1,25 s.
+
+Sau khi thêm: `V = 41`, `qa_sweep` **15 trang / 45 lượt tải — 0 lỗi 404, 0 tràn ngang, 0 lỗi JS**.

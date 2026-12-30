@@ -733,6 +733,17 @@ body::before {
 
 /* ba nút chế độ: kiểu "tem dập" đồng, khớp hệ brass của site */
 .m3d__modes { display: flex; flex-wrap: wrap; gap: 8px; }
+.m3d__note {
+  margin: 2px 0 0; max-width: 66ch;
+  padding-left: 14px; position: relative;
+  font-size: 12.5px; line-height: 1.6; letter-spacing: 0.01em;
+  color: rgba(242, 237, 230, 0.66);
+  text-wrap: pretty;
+}
+.m3d__note::before {
+  content: ""; position: absolute; left: 0; top: 0.62em;
+  width: 7px; height: 1px; background: rgba(216, 169, 75, 0.75);
+}
 .m3d__mode {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 9px 15px; border-radius: 999px; cursor: pointer;
