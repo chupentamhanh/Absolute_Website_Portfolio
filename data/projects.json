@@ -19,12 +19,12 @@
       ],
       "cover": "assets/img/work/covers/01-fursona.jpg",
       "coverAlt": "Nhân vật fursona lông đen với tay chân cơ khí",
-      "summary": "Nhân vật fursona nửa thú nửa máy: tự sculpt, tự rig, tự diễn hoạt — và tự chịu trận khi khớp tay trượt khỏi vai.",
-      "intro": "Tên dự án đã thành thật rồi: mình thử làm một fursona. Kết quả là một nhân vật nửa thú nửa máy — phần thân giữ chất hữu cơ, tay chân thay bằng chi tiết cơ khí. Mục tiêu: đi hết pipeline character trong một bài, từ lúc sculpt tới lúc nó biết bước đi.",
+      "summary": "Nhân vật nửa thú nửa máy: sculpt, rig, texture rồi tự diễn hoạt — kể cả phần phải làm lại vì khớp tay trượt khỏi vai.",
+      "intro": "Mình đặt tên dự án đúng như những gì đã xảy ra: một lần thử làm fursona. Nhân vật nửa thú nửa máy, phần thân giữ chất hữu cơ, tay chân thay bằng cụm cơ khí. Mục tiêu không phải một bức render đẹp, mà là đi hết pipeline: sculpt, retopo, texture, rig, rồi cho nó bước đi thật.",
       "body": [
-        "Thứ tự làm nghề: phác silhouette và tỉ lệ trước, sculpt phần thân, dựng riêng cụm tay chân cơ khí, rồi mới retopo và unwrap. Texture chia làm hai ngôn ngữ — lông mờ tản sáng ở phần thân, kim loại sơn xước ở phần máy. Chỗ giáp ranh giữa hai ngôn ngữ đó là chỗ mình ngồi lâu nhất.",
-        "Khớp là phần ác mộng. Tay chân cơ khí phải khít khi skin và không được trượt khi pose mạnh, nên mình tách thân và phần máy thành hai nhóm vùng skin riêng để chỉnh weight độc lập. Cách này chậm hơn, nhưng đổi lại: pose xấu nhất vẫn không lộ khe hở.",
-        "Xong rig thì diễn hoạt một đoạn ngắn trong Blender, rồi import sang Unreal Engine để xem lại chất liệu dưới ánh sáng thật — chất liệu chỉ đẹp trên viewport thì chưa tính. Bộ ảnh dưới đây lấy từ chính đoạn animation đó."
+        "Thứ tự mình làm: chốt silhouette và tỉ lệ bằng vài nét phác, sculpt phần thân, dựng riêng cụm tay chân cơ khí, cuối cùng mới retopo và unwrap. Tách hai phần ra như vậy vì chúng cần hai kiểu bề mặt khác nhau: lông tán sáng mờ ở thân, kim loại sơn xước ở phần máy. Chỗ giáp ranh giữa hai bề mặt là chỗ mình chỉnh lâu nhất, và cũng là chỗ dễ lộ nhất nếu làm ẩu.",
+        "Khớp là phần khiến mình làm lại nhiều nhất. Cụm cơ khí phải khít khi skin và không được trượt khi pose mạnh, nên mình chia vùng skin thành hai nhóm riêng — thân một nhóm, phần máy một nhóm — để chỉnh weight độc lập với nhau. Cách này chậm hơn kiểu làm liền một lưới, nhưng bù lại: ở pose xấu nhất vẫn không có khe hở nào lộ ra.",
+        "Xong rig, mình diễn hoạt một đoạn ngắn trong Blender rồi import sang Unreal Engine 5 để xem lại vật liệu dưới ánh sáng thật. Vật liệu chỉ đẹp trên viewport thì chưa tính. Bộ ảnh bên dưới lấy từ chính đoạn animation đó, nên xem ảnh là xem kết quả cuối, không phải bản dựng thử."
       ],
       "gallery": [
         {
@@ -91,12 +91,12 @@
       ],
       "cover": "assets/img/work/covers/04-mystery-shack.jpg",
       "coverAlt": "Căn lều Mystery Shack dựng trong Unreal Engine 5",
-      "summary": "Dựng lại căn lều Mystery Shack của Gravity Falls trong UE5: blockout, model, material, rồi ánh sáng chiều xuyên tán cây.",
-      "intro": "Có những căn nhà trong phim hoạt hình mà xem xong là bắt buộc phải dựng lại. Mystery Shack là một trong số đó — nên mình làm nó bằng Unreal Engine 5, từ blockout tới ánh sáng real-time.",
+      "summary": "Dựng lại căn lều của Gravity Falls trong UE5: blockout chốt tỉ lệ, model, material, rồi dành phần lớn thời gian cho ánh sáng chiều.",
+      "intro": "Có những căn nhà trong phim hoạt hình xem xong là muốn dựng lại. Mystery Shack là căn đầu tiên mình chọn, và mình làm nó bằng Unreal Engine 5, từ blockout tới ánh sáng real-time.",
       "body": [
-        "Bắt đầu bằng blockout để chốt tỉ lệ căn lều so với mọi thứ quanh nó: totem, biển hiệu, hàng rào, cây. Bước này nghe nhàm chán nhưng quyết định phần lớn cảm giác về sau — lệch một chút là cả căn lều thành nhà kho.",
-        "Chi tiết tới sau: độ xô lệch của mái, vân gỗ, các mảng màu đặc trưng. Mình cố tình để vài chỗ hơi xiêu vẹo như bản gốc — căn lều này chưa bao giờ thẳng thớm, đó mới là nó.",
-        "Toàn bộ cảnh được dựng ánh sáng trong UE5 để giữ cảm giác của một buổi chiều nắng xuyên qua tán cây — thứ ánh sáng làm nên không khí của bộ phim. Nên phần này mình chỉnh lâu hơn phần model, dù nó chẳng nhìn thấy ở đâu cả."
+        "Mình luôn bắt đầu bằng blockout, và ở cảnh này blockout gần như quyết định tất cả. Tỉ lệ căn lều so với totem, biển hiệu, hàng rào và mấy cái cây xung quanh phải đúng ngay từ đầu. Lệch một chút là nó thôi làm căn lều trong phim, mà thành cái nhà kho ngoài đời.",
+        "Chi tiết làm sau: độ xô của mái, vân gỗ, những mảng màu đặc trưng. Mình cố ý để vài chỗ xiêu vẹo như bản gốc, vì căn lều này trong phim chưa bao giờ thẳng thớm — chính mấy chỗ lệch đó mới làm nó ra dáng.",
+        "Phần tốn thời gian nhất lại là ánh sáng. Cả cảnh được dựng light trong UE5 để giữ cảm giác một buổi chiều nắng xuyên qua tán cây, thứ làm nên không khí của cả bộ phim. Mình chỉnh phần này lâu hơn phần model, dù khi xem thì gần như không ai để ý tới nó."
       ],
       "gallery": [
         {
@@ -156,11 +156,11 @@
       "cover": "assets/img/work/covers/05-atmospheric-environments.jpg",
       "coverAlt": "Tuyển tập environment khí quyển",
       "summary": "Tám cảnh khí quyển, tám kiểu thời tiết: mưa, sương, trăng, neon ướt — mỗi cảnh một đoạn loop dựng trong Blender và UE5.",
-      "intro": "Đây là phần mình thích làm nhất trong 3D: cảnh không có nhân vật, không có cốt truyện, chỉ có ánh sáng, thời tiết và những căn phòng biết kể chuyện. Tám cảnh, tám không khí khác nhau.",
+      "intro": "Đây là phần mình thích làm nhất: cảnh không có nhân vật, không có cốt truyện, chỉ có ánh sáng, thời tiết và những căn phòng tự kể chuyện. Tám cảnh, tám không khí khác nhau, cảnh nào cũng chạy được thành vòng lặp.",
       "body": [
-        "Danh sách cảnh: Quán ăn góc phố, Rừng mưa, Rừng và sông, Rừng tối, Thành phố đêm, Căn phòng học, và hai cảnh Ánh trăng — một trên biển mây, một trên mặt nước.",
-        "Mỗi cảnh phải đọc được ngay trong một khung hình: hơi ấm từ cửa sổ quán ăn, sương dày trong rừng, neon ướt của thành phố đêm, ánh trăng rơi xuống nước. Blender lo phần model và bố cục; Unreal Engine 5 lo ánh sáng và chuyển động của khói, mưa, sương.",
-        "Không cảnh nào có nhân vật, nghĩa là không có gì cho người xem bám vào — chỉ còn ánh sáng và chuyển động. Đó cũng là lý do mình làm chúng: nếu khung hình tự đứng được một mình, thì mọi thứ thêm vào sau chỉ là chuyện phụ."
+        "Danh sách cảnh: quán ăn góc phố, rừng mưa, rừng và sông, rừng tối, thành phố đêm, căn phòng học, và hai cảnh ánh trăng — một trên biển mây, một trên mặt nước.",
+        "Tiêu chí chung cho cả tám cảnh: mở ra phải hiểu ngay trong một khung hình. Hơi ấm từ cửa sổ quán ăn, sương dày trong rừng, mặt đường ướt dưới neon thành phố, ánh trăng rơi trên nước. Blender lo model và bố cục; Unreal Engine 5 lo ánh sáng, khói, mưa và chuyển động.",
+        "Không cảnh nào có nhân vật, nên không có gì cho mắt bám vào ngoài ánh sáng và chuyển động. Đó cũng là lý do mình làm chúng: nếu một khung hình tự đứng được một mình thì mọi thứ thêm vào sau chỉ là chuyện phụ. Cả tám cảnh đều phải qua bài kiểm tra đó trước khi mình bắt đầu thêm chi tiết."
       ],
       "gallery": [],
       "coverRaw": "assets/img/work/atmospheric-env.jpg",
@@ -249,11 +249,11 @@
       "cover": "assets/img/work/covers/06-mini-golf.jpg",
       "coverAlt": "Sân mini golf stylized",
       "summary": "Sân mini golf stylized: tỉ lệ phóng đại, bảng màu giới hạn, ánh sáng chia tầng — để mắt tự đi hết sân mà không cần mũi tên chỉ đường.",
-      "intro": "Một sân mini golf stylized, làm để trả lời câu hỏi: dẫn mắt người xem đi qua từng lỗ mà không cần mũi tên chỉ đường thì phải làm sao?",
+      "intro": "Sân mini golf stylized này làm để trả lời một câu hỏi: dẫn mắt người xem đi hết từng lỗ mà không cần mũi tên chỉ đường thì phải làm sao?",
       "body": [
-        "Tỉ lệ hơi phóng đại để giữ chất đồ chơi: cỏ mềm, gờ chắn bo tròn, đạo cụ to hơn thực tế. Bảng màu giới hạn trong vài tông chính, mỗi khu vực một nhận diện riêng — nhiều màu quá thì vui mắt nhưng mất phương hướng.",
-        "Ánh sáng làm phần việc nặng nhất: vùng nắng gắt ở tiền cảnh, tối dần về phía sau để mắt có chỗ nghỉ. Chơi golf kém thì có thể đổ tại gậy, nhưng cảnh này mà khó nhìn thì lỗi hoàn toàn ở mình.",
-        "Bộ ảnh dưới đây là các góc chính của sân — đủ để thấy cách bố cục màu và ánh sáng chia khu, thay vì bắt bạn xem từng lỗ một."
+        "Mình giữ tỉ lệ hơi phóng đại để cảnh có chất đồ chơi: cỏ mềm, gờ chắn bo tròn, đạo cụ to hơn thực tế. Bảng màu thì giới hạn trong vài tông chính, mỗi khu một nhận diện riêng. Nhiều màu quá thì vui mắt thật, nhưng mắt sẽ không biết đi đâu.",
+        "Ánh sáng làm phần việc nặng nhất. Vùng nắng gắt đặt ở tiền cảnh, tối dần về phía sau để mắt có chỗ nghỉ, và mỗi lỗ golf có một điểm sáng riêng dẫn tới. Mình chỉnh tới khi tự đi hết sân bằng mắt mà không phải nghĩ.",
+        "Bộ ảnh bên dưới là các góc chính của sân, kèm breakdown render – solid – unlit – wireframe. Cách này cho thấy bố cục màu và ánh sáng chia khu làm việc thế nào, thay vì bắt bạn xem lần lượt từng lỗ."
       ],
       "gallery": [
         {
@@ -298,12 +298,12 @@
       ],
       "cover": "assets/img/work/covers/07-jewelry-2022.jpg",
       "coverAlt": "Render trang sức bạc trên nền đá",
-      "summary": "18 clip trang sức bạc và hợp kim: dựng chuẩn trong Rhino3D, chất liệu trong Blender, render studio trong UE5.",
-      "intro": "Trang sức là nghề khó chiều: sai một chút ở độ phản xạ là món bạc thành nhựa. Việc của mình ở đây là đi từ bản vẽ kỹ thuật tới từng clip ngắn đủ đẹp để bán hàng.",
+      "summary": "18 clip trang sức bạc và hợp kim: dựng chuẩn trong Rhino3D, làm bề mặt và chất liệu trong Blender, render studio trong UE5.",
+      "intro": "Trang sức là nghề khó chiều: sai một chút ở độ phản xạ là món bạc trông như nhựa. Việc của mình ở đây là đi từ bản vẽ kỹ thuật tới từng clip ngắn, đủ đẹp để dùng bán hàng.",
       "body": [
-        "Đường đi của một mẫu: dựng chính xác trong Rhino3D theo kích thước thật, chuyển sang Blender để dựng bề mặt và chất liệu, rồi render trong Unreal Engine với ánh sáng studio. Không bước nào được phép 'ước lượng' — khách đeo lên tay là biết ngay.",
-        "Chất liệu là phần không cho phép sai: bạc, vàng và hợp kim phải phản xạ khác nhau rõ rệt, đá quý thì cần đúng độ trong và cách bắt sáng. Mỗi mẫu đều thử nhiều bộ đèn trước khi chốt — và thường chốt ở bộ thứ tư.",
-        "18 clip dưới đây là thành quả cuối: có mẫu quay một vòng, có mẫu chỉ vài giây đủ để ánh sáng chạy qua mặt đá. Clip ngắn không có nghĩa là làm nhanh — chỉ là phần hay nhất nằm gọn trong mấy giây đó."
+        "Một mẫu đi qua ba chặng: dựng chính xác trong Rhino3D theo kích thước thật, chuyển sang Blender để làm bề mặt và chất liệu, rồi render trong Unreal Engine với set ánh sáng studio. Không chặng nào được phép ước lượng, vì khách đeo lên tay là biết ngay có đúng hay không.",
+        "Chất liệu là phần không cho phép sai. Bạc, vàng và hợp kim phải phản xạ khác nhau đủ rõ; đá quý phải đúng độ trong và đúng cách bắt sáng. Mỗi mẫu mình thử vài bộ đèn rồi mới chốt, thường đến bộ thứ tư mới ra.",
+        "18 clip dưới đây là bản cuối: có mẫu quay một vòng, có mẫu chỉ vài giây để ánh sáng chạy qua mặt đá. Clip ngắn không có nghĩa là làm nhanh — chỉ là phần đáng xem nằm gọn trong mấy giây đó."
       ],
       "gallery": [],
       "coverRaw": "assets/img/work/raw/jewelry-2022.jpg",
@@ -472,12 +472,12 @@
       ],
       "cover": "assets/img/work/covers/08-mic-gramophone.jpg",
       "coverAlt": "Nhân vật micro và máy hát trong phòng khách",
-      "summary": "Hai món đồ trong nhà được giao vai diễn: micro và máy hát, kể một câu chuyện nhỏ trong căn phòng khách.",
-      "intro": "Một chiếc micro và một chiếc máy hát — hai món đồ vô tri được giao vai. Không có kịch bản dài, chỉ có một ngày trong đời chúng, và mình phải làm cho chúng có cảm xúc.",
+      "summary": "Hai món đồ trong nhà được giao vai: micro và máy hát, kể một câu chuyện nhỏ trong bốn bối cảnh.",
+      "intro": "Một chiếc micro và một chiếc máy hát, hai món đồ vô tri được giao vai. Không có kịch bản dài, chỉ có một ngày trong đời chúng — và mình phải làm cho người xem tin là chúng có cảm xúc.",
       "body": [
-        "Đồ vật làm nhân vật khó ở chỗ không có khuôn mặt để diễn. Biểu cảm phải đến từ tư thế, độ nghiêng và nhịp chuyển động — nghiêng 5 độ là 'ngại', nghiêng 15 độ là 'đang giận'. Mình giữ silhouette gốc của hai món đồ, chỉ thêm chi tiết nhỏ vừa đủ để chúng có tính người.",
-        "Rig trong Blender, dựng hình trước rồi mới nghĩ tới diễn hoạt — sửa hình sau khi rig xong là cách nhanh nhất để tự làm khổ mình. Sau đó đưa cảnh sang Unreal Engine để dựng bối cảnh và ánh sáng ấm của căn phòng.",
-        "Đoạn phim dài gần hai phút, đi qua bốn bối cảnh: bữa picnic ở Golden Gate, toa tàu, phòng khách có cây đàn, và căn nhà Nhật lúc hoàng hôn. Ngắn thôi, nhưng đủ để hai món đồ có một ngày dài."
+        "Đồ vật làm nhân vật khó ở chỗ không có mặt để diễn. Biểu cảm phải đến từ tư thế, độ nghiêng và nhịp chuyển động: nghiêng ít là ngại, nghiêng nhiều là giận. Mình giữ nguyên silhouette của hai món đồ, chỉ thêm vài chi tiết nhỏ vừa đủ để chúng có tính người.",
+        "Rig trong Blender, và mình dựng hình xong mới nghĩ tới chuyện diễn hoạt — sửa hình sau khi đã rig là cách nhanh nhất để tự làm khổ mình. Xong phần nhân vật thì đưa cảnh sang Unreal Engine để dựng bối cảnh và ánh sáng ấm của căn phòng.",
+        "Phim dài gần hai phút, đi qua bốn bối cảnh: bữa picnic ở Golden Gate, toa tàu, phòng khách có cây đàn, và căn nhà Nhật lúc hoàng hôn. Ngắn, nhưng đủ để hai món đồ có một ngày dài."
       ],
       "gallery": [],
       "coverRaw": "assets/img/work/mic-gramophone.jpg",
@@ -510,12 +510,12 @@
       ],
       "cover": "assets/img/work/covers/09-medic-frog.jpg",
       "coverAlt": "Nhân vật chú ếch y tế stylized",
-      "summary": "Chú ếch y tế stylized: đầu to, thân nhỏ, phụ kiện đọc ra nghề từ xa — sculpt, texture, rig, rồi đặt vào pose.",
-      "intro": "Nhân vật stylized sống nhờ hình khối lớn. Medic Frog ra đời để thử đúng chuyện đó: nhìn từ xa, chưa thấy mặt, vẫn phải biết nó là ếch và là y tá.",
+      "summary": "Chú ếch y tế stylized: đầu to, thân nhỏ, phụ kiện đọc ra nghề từ xa — sculpt, texture, rig, rồi đưa vào pose.",
+      "intro": "Nhân vật stylized sống nhờ hình khối lớn, và Medic Frog ra đời để thử đúng điều đó. Nhìn từ xa, chưa thấy mặt, người xem vẫn phải biết đây là một con ếch và nó làm nghề y.",
       "body": [
-        "Đầu to, thân nhỏ, phụ kiện rõ ràng để đọc nghề ngay từ xa. Bài kiểm tra mình tự đặt ra: thu nhỏ hình xuống chỉ còn một vệt màu — nếu vẫn nhận ra nhân vật là đạt.",
-        "Sculpt và retopo trong Blender, texture trong Substance 3D Painter. Phần biểu cảm khuôn mặt làm sau cùng, vì mặt ếch rất dễ trượt sang đáng sợ — mình chỉnh cho tới khi nó buồn cười mà vẫn dễ thương.",
-        "Cuối cùng là rig để nhân vật vào được tư thế động. Bộ ảnh dưới đây có cả viewport lẫn bản render, để thấy phần nào là form và phần nào là chất liệu — hai thứ đôi khi hay cãi nhau."
+        "Đầu to, thân nhỏ, phụ kiện đủ rõ để đọc nghề ngay từ xa. Bài kiểm tra mình tự đặt: thu nhỏ hình xuống chỉ còn một vệt màu, nếu vẫn nhận ra nhân vật là đạt. Mình thử vài phiên bản tỉ lệ trước khi chọn bản này.",
+        "Sculpt và retopo trong Blender, texture trong Substance 3D Painter. Phần mặt làm sau cùng và cũng là phần khó nhất, vì mặt ếch rất dễ trượt sang đáng sợ. Mình chỉnh tới khi nó buồn cười mà vẫn dễ thương — ranh giới đó mỏng hơn mình tưởng.",
+        "Cuối cùng là rig để nhân vật vào được tư thế động. Bộ ảnh bên dưới có cả viewport lẫn bản render, để thấy phần nào là form và phần nào là chất liệu — hai thứ này không phải lúc nào cũng đồng ý với nhau."
       ],
       "gallery": [],
       "coverRaw": "assets/img/work/medic-frog.jpg"
@@ -539,11 +539,11 @@
       "cover": "assets/img/work/covers/10-megas-xlr.jpg",
       "coverAlt": "Cỗ máy Megas XLR đứng giữa cánh đồng",
       "summary": "Fan art Megas XLR: giữ tỉ lệ hoạt hình của bản gốc, thêm panel line và sơn cũ — kèm sáu góc nhìn có texture và solid.",
-      "intro": "Fan art cỗ máy Megas XLR — giữ tinh thần hoạt hình gốc nhưng dựng ở chất lượng render cao, với đầy đủ panel, ốc và vết sơn cũ.",
+      "intro": "Fan art cỗ máy Megas XLR — giữ tinh thần hoạt hình của bản gốc nhưng dựng ở chất lượng render cao, với đầy đủ panel, ốc và vết sơn cũ.",
       "body": [
-        "Bài toán của hard-surface là làm sao để một khối máy khổng lồ vẫn giữ được tỉ lệ hoạt hình: đầu to, tay dài, chân ngắn. Giữ nguyên mấy đặc điểm đó trước, rồi mới thêm chi tiết kỹ thuật — ốc, khe tản nhiệt, panel line — để bề mặt không bị phẳng.",
-        "Chất liệu paint theo hướng sơn công nghiệp đã bạc màu: xanh và đỏ nhạt dần ở cạnh, gỉ sét tập trung ở khớp và chân. Vết cũ phải có lý do — chỗ nào hay va chạm thì mòn trước, không rải đều cho đẹp hình.",
-        "Sáu góc nhìn, mỗi góc hai phiên bản có texture và solid, để đối chiếu hình khối. Kèm một đoạn animation ngắn của cỗ máy — chủ yếu để chứng minh là nó không phải tượng."
+        "Bài toán của hard-surface là làm sao để một khối máy khổng lồ vẫn giữ được tỉ lệ hoạt hình: đầu to, tay dài, chân ngắn. Mình giữ nguyên mấy đặc điểm đó trước, rồi mới thêm chi tiết kỹ thuật — ốc, khe tản nhiệt, panel line — để bề mặt không bị phẳng.",
+        "Chất liệu đi theo hướng sơn công nghiệp đã bạc màu: xanh và đỏ nhạt dần ở cạnh, gỉ sét tập trung ở khớp và chân. Vết cũ phải có lý do, chỗ nào hay va chạm thì mòn trước. Rải đều cho đẹp hình là cách nhanh nhất để trông giả.",
+        "Sáu góc nhìn, mỗi góc hai bản có texture và solid, để đối chiếu hình khối. Kèm một đoạn animation ngắn của cỗ máy, chủ yếu để chứng minh nó không phải một bức tượng đứng im."
       ],
       "gallery": [
         {
@@ -607,12 +607,12 @@
       ],
       "cover": "assets/img/work/covers/11-rhaast-scythe.jpg",
       "coverAlt": "Vũ khí Rhaast — Darkin Scythe",
-      "summary": "Rhaast — Darkin Scythe của Liên Minh Huyền Thoại: kim loại xỉn, vết chém, lõi phát sáng đỏ, kèm bộ bản đồ texture.",
-      "intro": "Dựng lại Rhaast, thanh lưỡi hái Darkin trong Liên Minh Huyền Thoại. Trọng tâm là hai thứ đối lập nằm chung một cán: kim loại đã qua sử dụng và phần lõi phát sáng.",
+      "summary": "Rhaast — Darkin Scythe trong Liên Minh Huyền Thoại: kim loại xỉn, vết chém, lõi đỏ phát sáng, kèm bộ bản đồ texture.",
+      "intro": "Dựng lại Rhaast, thanh lưỡi hái Darkin trong Liên Minh Huyền Thoại. Trọng tâm là hai thứ đối lập nằm chung một cán: phần kim loại đã qua sử dụng và phần lõi phát sáng.",
       "body": [
-        "Vũ khí này có hai cực: phần kim loại nặng, xỉn màu, đầy vết chém và gỉ; phần lõi đỏ tươi như vừa được ai đó nạp năng lượng. Mình dựng hình khối trước, chốt tỉ lệ lưỡi và chuôi, rồi mới đi vào texture — đổi hình sau khi texture xong là tự sát.",
-        "Bộ ảnh dưới đây là các bản đồ xuất ra để kiểm tra chất liệu: diffuse, height, metallic, roughness và normal. Nhìn riêng từng bản đồ là cách nhanh nhất để phát hiện chỗ bề mặt còn phẳng hoặc chi tiết bị lặp — nhìn render tổng thể thì mắt thường bỏ qua hết.",
-        "Loại vũ khí này cũng không cho phép 'đẹp vừa phải': người xem đã quen nó trong game, lệch một chi tiết là nhận ra ngay. Nên phần lớn thời gian là soát lại, không phải dựng mới."
+        "Vũ khí này có hai cực rõ rệt. Phần kim loại nặng, xỉn, đầy vết chém và gỉ. Phần lõi đỏ tươi như vừa được nạp năng lượng. Mình dựng khối trước, chốt tỉ lệ lưỡi và chuôi, rồi mới đi vào texture — đổi hình sau khi texture xong gần như là làm lại từ đầu.",
+        "Bộ ảnh bên dưới là các bản đồ xuất ra để kiểm tra chất liệu: diffuse, height, metallic, roughness và normal. Xem riêng từng bản đồ là cách nhanh nhất để phát hiện chỗ bề mặt còn phẳng hoặc chi tiết bị lặp. Nhìn render tổng thể thì mắt thường bỏ qua hết những chỗ đó.",
+        "Loại vũ khí này cũng không cho phép làm ở mức vừa phải: người xem đã quen nó trong game, lệch một chi tiết là nhận ra ngay. Nên phần lớn thời gian mình dành để soát lại chứ không phải dựng mới."
       ],
       "gallery": [
         {
@@ -661,12 +661,12 @@
       ],
       "cover": "assets/img/work/covers/12-audio-visualization.jpg",
       "coverAlt": "Thử nghiệm audio visualization — khối hình phát sáng",
-      "summary": "Thử nghiệm: cho dữ liệu âm thanh điều khiển hình khối 3D — đổi nhạc là có kết quả khác, không cần keyframe.",
-      "intro": "Một thử nghiệm nhỏ: lấy dữ liệu âm thanh làm đầu vào cho hình ảnh 3D, để hình dạng và ánh sáng chạy theo nhịp nhạc thay vì theo keyframe thủ công.",
+      "summary": "Thử nghiệm: cho dữ liệu âm thanh điều khiển hình khối 3D — đổi nhạc là ra kết quả khác, không cần keyframe.",
+      "intro": "Ý ban đầu chỉ là thử xem âm thanh có tự vẽ được hình không. Mình lấy dữ liệu âm thanh làm đầu vào cho hình ảnh 3D, để hình dạng và ánh sáng chạy theo nhịp nhạc thay vì theo keyframe thủ công.",
       "body": [
-        "Ý tưởng là để bài nhạc tự 'vẽ' hình: biên độ và tần số quyết định kích thước khối, độ sáng và tốc độ biến dạng. Nhờ vậy mỗi lần đổi nhạc là có một kết quả khác, không phải làm lại animation từ đầu.",
-        "Dựng trong Blender, đưa sang Unreal Engine để render real-time rồi xuất thành video hoàn chỉnh — bản dưới đây tên Find Myself, dài gần năm phút. Nghe thì gọn, nhưng phần lớn thời gian là chỉnh ngưỡng: nhạy quá thì hình giật như mất sóng, chậm quá thì thành đèn ngủ.",
-        "Đây không phải sản phẩm thương mại — nó là chỗ mình thử những thứ chưa chắc dùng được ở dự án thật. Nhưng cũng chính là lý do nên làm: có những mẹo chỉ lộ ra khi không ai đặt hạn."
+        "Ý tưởng là để bài nhạc tự vẽ hình: biên độ và tần số quyết định kích thước khối, độ sáng và tốc độ biến dạng. Nhờ vậy đổi nhạc là có kết quả khác, không phải làm lại animation từ đầu.",
+        "Dựng trong Blender, đưa sang Unreal Engine để render real-time rồi xuất thành video hoàn chỉnh. Bản dưới đây tên Find Myself, dài gần năm phút. Nghe thì gọn, nhưng phần lớn thời gian là chỉnh ngưỡng: nhạy quá thì hình giật như mất sóng, chậm quá thì hình đứng yên như ảnh tĩnh.",
+        "Đây không phải sản phẩm thương mại. Nó là chỗ mình thử những thứ chưa chắc dùng được ở dự án thật, và cũng là lý do nên làm: có những mẹo chỉ lộ ra khi không ai đặt hạn."
       ],
       "gallery": [],
       "coverRaw": "assets/img/work/audio-viz.jpg",
@@ -702,9 +702,9 @@
       "summary": "Ba nhân vật trong một khung hình: dàn cảnh, phân vai bằng ánh sáng, diễn hoạt và render.",
       "intro": "Ba nhân vật, một khung hình, và một câu hỏi: làm sao để người xem biết ai đang nói mà không cần ai nói gì?",
       "body": [
-        "Bài học lớn nhất của cảnh nhiều nhân vật là thứ tự đọc: ai là người nói, ai là người nghe, và mắt người xem nên đi từ đâu tới đâu. Mình dùng ánh sáng và độ sáng tối để phân vai — nhân vật chính được tách khỏi nền bằng một nguồn sáng riêng.",
-        "Ba nhân vật cũng là ba tốc độ diễn khác nhau: một người dẫn, một người phản ứng, một người chỉ ngồi đó và vẫn phải có lý do để ở trong khung. Cái khó là không ai được phép 'đứng chờ tới cảnh của mình'.",
-        "Dàn cảnh và diễn hoạt trong Blender, ánh sáng và render trong Unreal Engine. Đoạn phim ngắn, nhưng là bài tập mình xem lại nhiều nhất mỗi khi phải làm cảnh đông người."
+        "Cảnh nhiều nhân vật là bài học về thứ tự đọc: ai nói, ai nghe, và mắt người xem nên đi từ đâu tới đâu. Mình dùng ánh sáng để phân vai — nhân vật chính được tách khỏi nền bằng một nguồn sáng riêng, hai người còn lại nằm trong vùng tối hơn.",
+        "Ba nhân vật cũng là ba tốc độ diễn khác nhau: một người dẫn, một người phản ứng, một người chỉ ngồi đó. Cái khó là không ai được phép đứng chờ tới cảnh của mình — trong một cảnh ngắn, người xem thấy ngay ai đang diễn cho có.",
+        "Dàn cảnh và diễn hoạt trong Blender, ánh sáng và render trong Unreal Engine. Đoạn phim ngắn, nhưng là bài mình xem lại nhiều nhất mỗi khi phải làm cảnh đông người."
       ],
       "gallery": [],
       "coverRaw": "assets/img/work/three-wise-men.jpg"
@@ -728,11 +728,11 @@
       "coverRaw": "assets/img/work/raw/mechanic.jpg",
       "coverAlt": "Nhân vật nữ mặc bộ đồ công nhân — bản render có texture",
       "summary": "Nhân vật nữ stylized trong bộ đồ công nhân: sculpt, texture, rig rồi kiểm tra bằng walk cycle và pose nghỉ — kèm clay và wireframe.",
-      "intro": "Một bài luyện về nhân vật người: dựng khối lớn, làm bộ đồ công nhân có chi tiết may, rig rồi diễn hoạt thử. Mục tiêu là silhouette đọc được ở mọi góc và form không bị chảy khi vào pose.",
+      "intro": "Bài này để luyện nhân vật người: dựng khối lớn, làm bộ đồ công nhân có chi tiết may, rig rồi diễn hoạt thử. Mục tiêu là silhouette đọc được ở mọi góc và form không bị chảy khi vào pose.",
       "body": [
-        "Thứ tự làm: tỉ lệ và silhouette trước, khối lớn sau, rồi mới tới chi tiết — nếp vải trên bộ đồ, khoá kéo, phù hiệu trên vai. Phần đầu tách riêng để chỉnh biểu cảm nhanh mà không phải động vào toàn bộ lưới.",
-        "Ba headshot là ba trạng thái của cùng một model: bản có texture, bản clay để soi form, và bản wireframe để kiểm tra mật độ lưới — nhất là quanh mắt, miệng và cổ áo, chỗ lỗi thường lộ ra khi render.",
-        "Hai clip Walking và Resting để kiểm tra rig: bàn chân không trượt, vai và hông giữ đúng nhịp, còn ở pose nghỉ thì trọng lượng dồn đúng chân trụ. Nhìn thì đơn giản — nhưng đây đúng là chỗ mà mọi bộ rig lộ nguyên hình."
+        "Thứ tự làm: tỉ lệ và silhouette trước, khối lớn sau, rồi mới tới chi tiết — nếp vải trên bộ đồ, khoá kéo, phù hiệu trên vai. Phần đầu mình tách riêng để chỉnh biểu cảm nhanh mà không phải động vào toàn bộ lưới.",
+        "Ba headshot là ba trạng thái của cùng một model: bản có texture, bản clay để soi form, bản wireframe để kiểm tra mật độ lưới — nhất là quanh mắt, miệng và cổ áo, chỗ lỗi thường lộ ra khi render.",
+        "Hai clip Walking và Resting để kiểm tra rig: bàn chân không trượt, vai và hông giữ đúng nhịp, pose nghỉ thì trọng lượng dồn đúng chân trụ. Nhìn thì đơn giản, nhưng đây đúng là chỗ mọi bộ rig lộ nguyên hình."
       ],
       "gallery": [
         {

@@ -1251,3 +1251,56 @@ khung trước khi chụp.
 | Dung lượng | model 2,78 MB + poster 46 KB (bản gốc 315 MB không đưa lên web) |
 
 `V` lên **38** để trình duyệt/CDN lấy model + JS mới (GitHub Pages cache 10 phút).
+
+---
+
+## 37. Viết lại toàn bộ nội dung chữ trên site (v39 — 30/12/2026)
+
+Yêu cầu: chữ trên site phải đọc như **người làm nghề viết**, không như văn mẫu. Giọng chuyển từ
+"vui/tếu" sang **kể nghề, tự tin, ít đùa** — và được phép thêm chi tiết quá trình hợp lý, nhưng
+**không bịa số liệu, khách hàng hay giải thưởng**.
+
+### Nguyên tắc đã áp dụng
+1. Câu ngắn dài đan xen, không đều đều như bản dịch máy.
+2. Mỗi dự án mở bằng một góc khác nhau: chỗ vào bằng quyết định, chỗ bằng cái khó, chỗ bằng câu hỏi
+   tự đặt ra. Trước đây 4/12 dự án mở cùng một khuôn "Một …" — đã sửa.
+3. Mỗi đoạn phải có **một ý cụ thể của nghề**: chốt tỉ lệ, nhóm vùng skin, thứ tự đọc trong khung
+   hình, chỗ hay phải làm lại. Bỏ các câu chỉ để khen sản phẩm.
+4. Giữ chi tiết hé lộ (thử vài bộ đèn, bộ thứ tư mới ra; hạn luôn tới sớm hơn dự tính) — người thật
+   viết thì có thừa nhận, có lựa chọn, không chỉ toàn câu khẳng định.
+5. Bỏ đùa nhạt cũ ("tự sát", "đổ tại gậy", "thành đèn ngủ"…), giữ tối đa một chỗ nhẹ giọng mỗi trang.
+
+### Phạm vi đã viết lại
+| File | Nội dung |
+|---|---|
+| `data/projects.json` | 12 dự án: `summary`, `intro`, 3 đoạn `body` |
+| `index.html` (viết tay) | tiêu đề hero, đoạn dẫn hero, tiêu đề + 3 mô tả thẻ dự án, ghi chú spec sheet, ghi chú dòng thời gian, 3 đoạn "Về tôi", khối liên hệ |
+| `projects.html` (viết tay) | H1, đoạn dẫn, CTA cuối trang |
+| `cv.html` | 2 đoạn giới thiệu, câu trích cuối, ghi chú liên hệ — **vẫn giữ giọng trang trọng** |
+| `tools/build-pages.py` | `V = "39"` |
+
+Giữ nguyên: mọi dữ kiện (năm, phần mềm, hạng mục, công ty, mốc thời gian, học vấn), ba câu nhận diện
+("một đầu mối duy nhất", "Đẹp là mức tối thiểu.", "đủ chân thực để tin, đủ phong cách để nhớ"),
+và nguyên tắc của v37: **không có trạng thái "đang nhận việc"** — chỉ nói năng lực và kiểu hợp tác.
+
+Riêng câu hứa "Phản hồi trong 24 giờ" ở khối liên hệ được đổi thành "Email là kênh mình trả lời sớm
+nhất" / "Ưu tiên email — mình trả lời trong ngày làm việc", để không đọc thành trạng thái sẵn sàng
+nhận việc.
+
+### Sau khi sửa chữ, phải chạy lại
+```
+python3 tools/build-pages.py     # sinh lại du-an/*.html + sổ dự án trong projects.html
+python3 tools/export-cv.py       # xuất lại CV PDF, script tự kiểm tra đúng 3 trang A4
+python3 tools/qa_sweep.py        # 15 trang: 404 / tràn ngang / lỗi JS
+```
+
+Kết quả lần này: `check_copy` đạt 12/12 dự án; CV PDF **3 trang A4, 531 KB**; `qa_sweep`
+**15 trang / 45 lượt tải — 0 lỗi 404, 0 tràn ngang, 0 lỗi JS**. `V` lên **39**.
+
+### Muốn sửa chữ về sau thì sửa ở đâu
+- **Nội dung dự án** → `data/projects.json` (KHÔNG sửa trực tiếp `du-an/*.html`, vì file đó sinh ra
+  từ JSON, lần build sau sẽ ghi đè).
+- **Trang chủ / trang danh mục / CV** → sửa thẳng `index.html`, `projects.html`, `cv.html`.
+- Khối spec sheet và dòng thời gian trong `index.html`, cùng sổ dự án trong `projects.html`, là phần
+  **sinh tự động** — sửa ở `tools/build-pages.py`.
+
