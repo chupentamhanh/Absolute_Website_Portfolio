@@ -17,7 +17,7 @@ import html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "projects.json")
 OUT_DIR = os.path.join(ROOT, "du-an")
-V = "41"  # phiên bản cache-bust cho css/js + ảnh bìa
+V = "42"  # phiên bản cache-bust cho css/js + ảnh bìa
 
 
 def vurl(path: str) -> str:

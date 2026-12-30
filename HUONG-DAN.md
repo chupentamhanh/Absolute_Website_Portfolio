@@ -1277,7 +1277,7 @@ Yêu cầu: chữ trên site phải đọc như **người làm nghề viết**,
 | `index.html` (viết tay) | tiêu đề hero, đoạn dẫn hero, tiêu đề + 3 mô tả thẻ dự án, ghi chú spec sheet, ghi chú dòng thời gian, 3 đoạn "Về tôi", khối liên hệ |
 | `projects.html` (viết tay) | H1, đoạn dẫn, CTA cuối trang |
 | `cv.html` | 2 đoạn giới thiệu, câu trích cuối, ghi chú liên hệ — **vẫn giữ giọng trang trọng** |
-| `tools/build-pages.py` | `V = "41"` |
+| `tools/build-pages.py` | `V = "42"` |
 
 Giữ nguyên: mọi dữ kiện (năm, phần mềm, hạng mục, công ty, mốc thời gian, học vấn), ba câu nhận diện
 ("một đầu mối duy nhất", "Đẹp là mức tối thiểu.", "đủ chân thực để tin, đủ phong cách để nhớ"),
@@ -1372,3 +1372,19 @@ Kết quả: 58,2 MB → 4,7 MB (sau prune) → **1,44 MB** (sau draco). Clip 5 
 25 KB) chụp ở mốc 1,25 s.
 
 Sau khi thêm: `V = 41`, `qa_sweep` **15 trang / 45 lượt tải — 0 lỗi 404, 0 tràn ngang, 0 lỗi JS**.
+
+## 40. Thẻ dự án ở mục "Selected work" (trang chủ)
+
+Ba thẻ này nằm **viết tay trong `index.html`**, không sinh từ `data/projects.json` — khối
+`<div class="work-grid">` quanh dòng 117. Thẻ thứ ba (`data-d="2"`) đã đổi từ `mini-golf` sang
+`megas-xlr` (ảnh bìa `assets/img/work/covers/10-megas-xlr.jpg`, 1200×675, nhãn Hard-surface / Blender).
+
+Dự án mini-golf **vẫn còn** trong `projects.html` (sổ dự án) và trong dòng thời gian ở trang chủ —
+chỉ mục Selected work là đổi. Muốn đổi thẻ khác: sửa thẳng `href`, `src`, `alt`, `title`, `year`,
+`work-card__desc`, các `span.tag` trong `index.html`, rồi bump `V`, chạy `build-pages.py`, `qa_sweep.py`,
+sync và push. Lần này `V = 42`, `qa_sweep` **15 trang / 45 lượt tải — 0 lỗi**.
+
+Mẹo riêng cho GitHub Pages của repo này: Pages đang ở chế độ **legacy (deploy from branch)** và hàng
+đợi build hay tắc; đừng push thêm để "kích" (mỗi push mới sẽ huỷ build đang chờ). Cách chắc ăn là
+gọi API: `POST /repos/chupentamhanh/Absolute_Website_Portfolio/pages/builds` bằng một fine-grained PAT
+(quyền Pages: write + Actions: write), rồi theo dõi `GET .../pages/builds/latest` tới khi `status = built`.
