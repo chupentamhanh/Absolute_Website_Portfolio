@@ -1125,3 +1125,37 @@ npx @gltf-transform/cli optimize A_raw.glb fursona-oc.glb \
 - Đã **bỏ object `Text`** trong cảnh (chữ 3D nằm ngang, cách nhân vật 300–800 đơn vị) — nếu cần giữ, nói để xuất lại.
 - `Root` là **bộ xương/rig**: bỏ đi thì model không load được (đã thử) → tuyệt đối giữ.
 - Không đụng tới ảnh bìa/video của dự án; trang khác không tải thêm byte nào (thư viện + model chỉ nạp ở trang Fursona).
+
+---
+
+## 34. Ba chế độ xem 3D: Textured · Solid · Wireframe (v36 — 30/12/2026)
+
+`<model-viewer>` không có khái niệm solid/wireframe (chỉ render PBR), nên khối 3D được **thay bằng
+three.js tự viết** — vẫn bundle local, không CDN.
+
+### Thay đổi kỹ thuật
+| | |
+|---|---|
+| Bỏ | `vendor/model-viewer.min.js` (1,1 MB) — không còn dùng ở trang nào |
+| Thêm | `vendor/three/` = **1,08 MB**: `three.module.min.js` (three 0.160), `jsm/loaders/GLTFLoader.js`, `DRACOLoader.js`, `jsm/controls/OrbitControls.js`, `jsm/environments/RoomEnvironment.js`, `jsm/utils/BufferGeometryUtils.js`, `draco/draco_decoder.wasm` + `draco_wasm_wrapper.js` |
+| Module mới | `assets/js/model-3d.js` — viewer + 3 chế độ + tự canh camera |
+| HTML | import map `{"three": "../vendor/three/three.module.min.js"}` + `<script type="module">` |
+| CSS | khối `.m3d__*`: khung, poster mờ dần, 3 nút kiểu tem đồng (`.is-on` = vàng) |
+
+### Ba chế độ
+1. **Textured** — material gốc của file GLB (PBR + RoomEnvironment + ACES tone mapping).
+2. **Solid** — một material clay dùng chung (`#b6c0d2`, roughness 0.68) để soi form như Workbench.
+3. **Wireframe** — `wireframe: true` màu `#bcd6f2`, opacity 0.62 — hiện đúng lưới tam giác gốc.
+
+### Ba lỗi đã gặp và cách sửa (ghi lại để không lặp)
+1. **Đường dẫn module**: `assets/js/model-3d.js` import `../vendor/...` → thực tế phải là `../../vendor/...`
+   (module nằm sâu 2 cấp). Sai đường dẫn làm cả module không nạp, poster không bao giờ ẩn.
+2. **Khung bao thiếu vì rig**: `Box3.setFromObject()` bỏ qua biến dạng xương → camera canh thiếu, model
+   tràn khung. Phải dùng `SkinnedMesh.computeBoundingBox()` cho từng mesh rồi hợp lại (`sceneBox()`).
+3. **Tự xoay làm tràn khung**: canh khít cho một góc thì lúc xoay tới chính diện (sải tay rộng nhất) sẽ lố.
+   Giải: canh khít theo góc ban đầu, đo thêm 8 hướng xoay để lấy khung an toàn, rồi chấp nhận
+   `min(khung an toàn, khung khít × 1,3)` — vừa khít lúc đứng yên, không cắt khi xoay.
+
+Thêm: khung chiếu được đo bằng cách **lấy mẫu đỉnh thật** của mesh (có `applyBoneTransform`) thay vì
+chiếu 8 góc hộp bao — chính xác hơn hẳn. Model chỉ tải khi khối sắp vào khung nhìn (IntersectionObserver),
+poster hiện trong lúc tải, tôn trọng `prefers-reduced-motion` (tắt tự xoay).

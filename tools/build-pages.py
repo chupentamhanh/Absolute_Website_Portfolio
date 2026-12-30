@@ -17,7 +17,14 @@ import html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "projects.json")
 OUT_DIR = os.path.join(ROOT, "du-an")
-V = "32"  # phiên bản cache-bust cho css/js
+V = "36"  # phiên bản cache-bust cho css/js + ảnh bìa
+
+
+def vurl(path: str) -> str:
+    """Gắn ?v=<V> vào URL ảnh nội bộ để trình duyệt không dùng bản cache cũ."""
+    if not path or path.startswith("http") or path.startswith("data:"):
+        return path
+    return f"{path}{'&' if '?' in path else '?'}v={V}"
 
 
 def dims(rel_path):
@@ -145,16 +152,39 @@ def page(p, prev, nxt):
     model_section = ""
     model_script = ""
     if model:
+        # poster riêng cho khối 3D (nếu có) để không dùng lại ảnh bìa lần thứ hai
+        model_poster = (p.get("modelPoster") or p["cover"]).strip()
+        model_note = p.get("modelNote") or "Mô hình thật, xuất từ project — kéo để xoay, cuộn để zoom."
         model_section = f"""  <section class="case-model">
     <div class="wrap">
-      <model-viewer src="../{model}" alt="{esc(p["title"])} — mô hình 3D"
-        camera-controls auto-rotate auto-rotate-delay="600" rotation-per-second="18deg"
-        shadow-intensity="1" exposure="1.05" camera-orbit="{p.get("orbit", "30deg 72deg 108%")}"
-        touch-action="pan-y" poster="../{p["cover"]}"></model-viewer>
-      <p class="case-model__hint">Kéo để xoay · cuộn để zoom · hai ngón để di chuyển</p>
+      <div class="m3d" data-m3d
+        data-src="../{vurl(model)}"
+        data-poster="../{vurl(model_poster)}"
+        data-exposure="{p.get("exposure", "1.05")}"
+        data-orbit-wide="{p.get("orbit", "25deg 74deg 70%")}"
+        data-orbit-narrow="{p.get("orbitNarrow", "25deg 74deg 104%")}">
+        <div class="m3d__stage">
+          <img class="m3d__poster" src="../{vurl(model_poster)}" alt="{esc(p["title"])} — mô hình 3D"
+            width="1200" height="675" loading="lazy" />
+          <canvas class="m3d__canvas" aria-label="Mô hình 3D: {esc(p["title"])}"></canvas>
+          <p class="m3d__status" aria-live="polite"></p>
+        </div>
+        <div class="m3d__modes" role="group" aria-label="Chế độ hiển thị mô hình">
+          <button type="button" class="m3d__mode is-on" data-mode="textured" aria-pressed="true">
+            <i aria-hidden="true">◉</i> Textured</button>
+          <button type="button" class="m3d__mode" data-mode="solid" aria-pressed="false">
+            <i aria-hidden="true">◍</i> Solid</button>
+          <button type="button" class="m3d__mode" data-mode="wire" aria-pressed="false">
+            <i aria-hidden="true">⌗</i> Wireframe</button>
+        </div>
+      </div>
+      <p class="case-model__hint">{esc(model_note)}</p>
     </div>
   </section>"""
-        model_script = '<script type="module" src="../vendor/model-viewer.min.js"></script>'
+        model_script = (
+            '<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>\n'
+            f'<script type="module" src="../assets/js/model-3d.js?v={V}"></script>'
+        )
 
     videos_section = ""
     vids = p.get("videos") or []
@@ -213,14 +243,14 @@ def page(p, prev, nxt):
 <meta name="description" content="{esc(p["summary"])}" />
 <meta property="og:title" content="{esc(p["title"])} — Phan Thanh Tú" />
 <meta property="og:description" content="{esc(p["summary"])}" />
-<meta property="og:image" content="https://absoluteportfolio.netlify.app/{esc(p["cover"])}" />
+<meta property="og:image" content="https://absoluteportfolio.netlify.app/{esc(vurl(p["cover"]))}" />
 <meta property="og:image:width" content="1920" />
 <meta property="og:image:height" content="1080" />
 <meta property="og:url" content="https://absoluteportfolio.netlify.app/du-an/{p["slug"]}.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Phan Thanh Tú — 3D Artist" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://absoluteportfolio.netlify.app/{esc(p["cover"])}" />
+<meta name="twitter:image" content="https://absoluteportfolio.netlify.app/{esc(vurl(p["cover"]))}" />
 <link rel="icon" href="../favicon.png?v=2" />
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2" />
 <script>document.documentElement.className="js";</script>
@@ -252,7 +282,7 @@ def page(p, prev, nxt):
 
   <figure class="case-cover reveal">
     <div class="wrap">
-      <img src="../{p.get("coverRaw") or p["cover"]}" alt="{esc(p["coverAlt"])}"{dims(p.get("coverRaw") or p["cover"])} />
+      <img src="../{vurl(p.get("coverRaw") or p["cover"])}" alt="{esc(p["coverAlt"])}"{dims(p.get("coverRaw") or p["cover"])} />
     </div>
   </figure>
 
@@ -302,7 +332,7 @@ def card(p):
     meta = " · ".join([p["catLabel"], p["year"], sw])
     return f"""      <a class="proj" href="du-an/{p["slug"]}.html" data-cat="{p["cat"]}" data-title="{esc(p["title"])}">
         <div class="proj__cover">
-          <img src="{p["cover"]}" alt="{esc(p["coverAlt"])}" loading="lazy" />
+          <img src="{vurl(p["cover"])}" alt="{esc(p["coverAlt"])}" loading="lazy" />
           <span class="proj__play">▣ Xem dự án</span>
         </div>
         <div class="proj__body">
@@ -371,7 +401,7 @@ def timeline_html():
         rest = len(projs) - len(show)
         thumbs = "\n".join(
             f"""            <a class="tl__proj" href="du-an/{p["slug"]}.html">
-              <span class="tl__thumb"><img src="{p["cover"]}" alt="" loading="lazy"{dims(p["cover"])} /></span>
+              <span class="tl__thumb"><img src="{vurl(p["cover"])}" alt="" loading="lazy"{dims(p["cover"])} /></span>
               <b>{esc(p["title"])}</b>
             </a>"""
             for p in show
@@ -408,9 +438,9 @@ def index_row(p, i):
     soft = " · ".join(sw)
     cap = f'{p["catLabel"]} · {p["year"]} · {soft}'
     return f"""      <a class="idx" href="du-an/{p["slug"]}.html" data-cat="{p["cat"]}" data-title="{esc(p["title"])}"
-         data-img="{p["cover"]}" data-cap="{esc(cap)}">
+         data-img="{vurl(p["cover"])}" data-cap="{esc(cap)}">
         <span class="idx__num" aria-hidden="true">{i + 1:02d}</span>
-        <span class="idx__thumb"><img src="{p["cover"]}" alt="" loading="lazy"{dims(p["cover"])} /></span>
+        <span class="idx__thumb"><img src="{vurl(p["cover"])}" alt="" loading="lazy"{dims(p["cover"])} /></span>
         <span class="idx__main">
           <b class="idx__title">{esc(p["title"])}</b>
           <small class="idx__form">{esc(p["form"])}</small>

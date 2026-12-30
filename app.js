@@ -271,23 +271,6 @@
     });
   }
 
-  /* ---------- 7b. Khối 3D: nới camera trên màn hình hẹp --------------- */
-  const mvEl = document.querySelector(".case-model model-viewer");
-  if (mvEl) {
-    const wide = mvEl.dataset.orbitWide || "25deg 74deg 70%";
-    const narrow = mvEl.dataset.orbitNarrow || "25deg 74deg 104%";
-    const fitOrbit = () => {
-      const w = window.innerWidth;
-      mvEl.setAttribute("camera-orbit", w < 720 ? narrow : wide);
-    };
-    fitOrbit();
-    let t;
-    window.addEventListener("resize", () => {
-      clearTimeout(t);
-      t = setTimeout(fitOrbit, 250);
-    });
-  }
-
   /* ---------- 8. Năm hiện tại trong footer ----------------------------- */
   document.querySelectorAll("[data-current-year]").forEach((el) => {
     el.textContent = new Date().getFullYear();

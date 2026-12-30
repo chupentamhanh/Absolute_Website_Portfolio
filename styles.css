@@ -706,7 +706,54 @@ body::before {
   opacity: 0.45; margin-top: 10px;
 }
 .case-model { padding: clamp(36px, 5vw, 64px) 0 0; }
-.case-model model-viewer { width: 100%; height: min(70vh, 560px); border-radius: var(--radius); background: var(--panel); }
+.m3d { display: grid; gap: 12px; }
+.m3d__stage {
+  position: relative;
+  width: 100%;
+  height: min(70vh, 560px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(43, 58, 122, 0.35), rgba(43, 58, 122, 0) 70%),
+    var(--panel);
+  border: 1px solid var(--line);
+}
+.m3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.m3d__poster {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; background: var(--panel);
+  transition: opacity 0.5s var(--ease);
+}
+.m3d__poster.is-hidden { opacity: 0; pointer-events: none; }
+.m3d__status {
+  position: absolute; left: 16px; bottom: 14px; margin: 0;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(242, 237, 230, 0.62);
+}
+.m3d__status:empty { display: none; }
+
+/* ba nút chế độ: kiểu "tem dập" đồng, khớp hệ brass của site */
+.m3d__modes { display: flex; flex-wrap: wrap; gap: 8px; }
+.m3d__mode {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 15px; border-radius: 999px; cursor: pointer;
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(242, 237, 230, 0.78);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.18s var(--snap);
+}
+.m3d__mode i { font-style: normal; font-size: 13px; color: var(--gold); opacity: 0.85; }
+.m3d__mode:hover { border-color: rgba(216, 169, 75, 0.5); color: var(--cream); transform: translateY(-1px); }
+.m3d__mode.is-on {
+  background: linear-gradient(180deg, rgba(216, 169, 75, 0.22), rgba(216, 169, 75, 0.1));
+  border-color: rgba(216, 169, 75, 0.62);
+  color: #fff6e4;
+}
+.m3d__mode:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .m3d__mode { padding: 8px 12px; font-size: 10.5px; }
+}
 .case-pager {
   display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 20px);
   padding: clamp(44px, 6.5vw, 84px) 0 clamp(26px, 4vw, 46px);
@@ -916,7 +963,7 @@ img, video, model-viewer { max-width: 100%; }
   .case-head__title { font-size: clamp(24px, 3.4vw, 40px); }
   .case-cover { margin-top: 18px; }
   .case-cover img { max-height: 72vh; }
-  .case-model model-viewer { height: min(52vh, 400px); }
+  .m3d__stage { height: min(52vh, 400px); }
   .lightbox__img { max-height: 92vh; }
   .nav.is-open .nav__links { max-height: calc(100dvh - 96px); overflow-y: auto; }
   .cv-hero { padding-top: 12px; }
@@ -1915,7 +1962,7 @@ a:hover > .brass-corners::after,
 
 /* Khối 3D trên điện thoại dọc: hạ chiều cao để mô hình ngang không bị cắt --- */
 @media (max-width: 700px) and (orientation: portrait) {
-  .case-model model-viewer { height: min(50vh, 380px); }
+  .m3d__stage { height: min(50vh, 380px); }
 }
 
 /* ---------------- màn hình nhỏ: giảm chi tiết ---------------- */

@@ -7,19 +7,19 @@
 <meta name="description" content="Nhân vật fursona nửa thú nửa máy: tự sculpt, tự rig, tự diễn hoạt — và tự chịu trận khi khớp tay trượt khỏi vai." />
 <meta property="og:title" content="I Tried To Create A Fursona — Phan Thanh Tú" />
 <meta property="og:description" content="Nhân vật fursona nửa thú nửa máy: tự sculpt, tự rig, tự diễn hoạt — và tự chịu trận khi khớp tay trượt khỏi vai." />
-<meta property="og:image" content="https://absoluteportfolio.netlify.app/assets/img/work/covers/01-fursona.jpg?v=35" />
+<meta property="og:image" content="https://absoluteportfolio.netlify.app/assets/img/work/covers/01-fursona.jpg?v=36" />
 <meta property="og:image:width" content="1920" />
 <meta property="og:image:height" content="1080" />
 <meta property="og:url" content="https://absoluteportfolio.netlify.app/du-an/fursona.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Phan Thanh Tú — 3D Artist" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://absoluteportfolio.netlify.app/assets/img/work/covers/01-fursona.jpg?v=35" />
+<meta name="twitter:image" content="https://absoluteportfolio.netlify.app/assets/img/work/covers/01-fursona.jpg?v=36" />
 <link rel="icon" href="../favicon.png?v=2" />
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2" />
 <script>document.documentElement.className="js";</script>
-<link rel="stylesheet" href="../fonts.css?v=35" />
-<link rel="stylesheet" href="../styles.css?v=35" />
+<link rel="stylesheet" href="../fonts.css?v=36" />
+<link rel="stylesheet" href="../styles.css?v=36" />
 </head>
 <body>
 
@@ -64,18 +64,34 @@
 
   <section class="case-model">
     <div class="wrap">
-      <model-viewer src="../assets/models/fursona-oc.glb?v=35" alt="I Tried To Create A Fursona — mô hình 3D"
-        camera-controls auto-rotate auto-rotate-delay="600" rotation-per-second="18deg"
-        shadow-intensity="1" exposure="1.15" camera-orbit="25deg 74deg 70%"
-        touch-action="pan-y" loading="lazy" data-orbit-wide="25deg 74deg 70%"
-        data-orbit-narrow="25deg 74deg 104%" poster="../assets/models/fursona-oc-poster.jpg?v=35"></model-viewer>
+      <div class="m3d" data-m3d
+        data-src="../assets/models/fursona-oc.glb?v=36"
+        data-poster="../assets/models/fursona-oc-poster.jpg?v=36"
+        data-exposure="1.15"
+        data-orbit-wide="25deg 74deg 100%"
+        data-orbit-narrow="25deg 74deg 100%">
+        <div class="m3d__stage">
+          <img class="m3d__poster" src="../assets/models/fursona-oc-poster.jpg?v=36" alt="I Tried To Create A Fursona — mô hình 3D"
+            width="1200" height="675" loading="lazy" />
+          <canvas class="m3d__canvas" aria-label="Mô hình 3D: I Tried To Create A Fursona"></canvas>
+          <p class="m3d__status" aria-live="polite"></p>
+        </div>
+        <div class="m3d__modes" role="group" aria-label="Chế độ hiển thị mô hình">
+          <button type="button" class="m3d__mode is-on" data-mode="textured" aria-pressed="true">
+            <i aria-hidden="true">◉</i> Textured</button>
+          <button type="button" class="m3d__mode" data-mode="solid" aria-pressed="false">
+            <i aria-hidden="true">◍</i> Solid</button>
+          <button type="button" class="m3d__mode" data-mode="wire" aria-pressed="false">
+            <i aria-hidden="true">⌗</i> Wireframe</button>
+        </div>
+      </div>
       <p class="case-model__hint">Mô hình thật trong trình duyệt: kéo để xoay, cuộn để zoom, hai ngón để di chuyển. Bản gốc 300 MB, ở đây nén còn 2,4 MB.</p>
     </div>
   </section>
 
   <figure class="case-cover reveal">
     <div class="wrap">
-      <img src="../assets/img/work/fursona.jpg?v=35" alt="Nhân vật fursona lông đen với tay chân cơ khí" width="1080" height="1080" />
+      <img src="../assets/img/work/fursona.jpg?v=36" alt="Nhân vật fursona lông đen với tay chân cơ khí" width="1080" height="1080" />
     </div>
   </figure>
 
@@ -176,7 +192,8 @@
   <p class="lightbox__cap"></p>
 </div>
 
-<script type="module" src="../vendor/model-viewer.min.js"></script>
-<script src="../app.js?v=35"></script>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+<script type="module" src="../assets/js/model-3d.js?v=36"></script>
+<script src="../app.js?v=36"></script>
 </body>
 </html>
