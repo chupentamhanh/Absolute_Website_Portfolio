@@ -587,7 +587,12 @@
           "badge": "0:15 · có tiếng",
           "caption": "Turnaround — bản 720p gốc"
         }
-      ]
+      ],
+      "model": "assets/models/megas-xlr.glb",
+      "modelPoster": "assets/models/megas-xlr-poster.jpg",
+      "exposure": "1.1",
+      "orbit": "25deg 74deg 100%",
+      "orbitNarrow": "25deg 74deg 100%"
     },
     {
       "slug": "rhaast-scythe",

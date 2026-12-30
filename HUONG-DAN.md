@@ -1277,7 +1277,7 @@ Yêu cầu: chữ trên site phải đọc như **người làm nghề viết**,
 | `index.html` (viết tay) | tiêu đề hero, đoạn dẫn hero, tiêu đề + 3 mô tả thẻ dự án, ghi chú spec sheet, ghi chú dòng thời gian, 3 đoạn "Về tôi", khối liên hệ |
 | `projects.html` (viết tay) | H1, đoạn dẫn, CTA cuối trang |
 | `cv.html` | 2 đoạn giới thiệu, câu trích cuối, ghi chú liên hệ — **vẫn giữ giọng trang trọng** |
-| `tools/build-pages.py` | `V = "39"` |
+| `tools/build-pages.py` | `V = "40"` |
 
 Giữ nguyên: mọi dữ kiện (năm, phần mềm, hạng mục, công ty, mốc thời gian, học vấn), ba câu nhận diện
 ("một đầu mối duy nhất", "Đẹp là mức tối thiểu.", "đủ chân thực để tin, đủ phong cách để nhớ"),
@@ -1304,3 +1304,38 @@ Kết quả lần này: `check_copy` đạt 12/12 dự án; CV PDF **3 trang A4,
 - Khối spec sheet và dòng thời gian trong `index.html`, cùng sổ dự án trong `projects.html`, là phần
   **sinh tự động** — sửa ở `tools/build-pages.py`.
 
+## 38. Model 3D cho trang Megas X.L.R
+
+Trang `du-an/megas-xlr.html` giờ có khối xem model 3D giống trang `fursona`: kéo để xoay, cuộn để
+zoom, ba chế độ **Textured / Solid / Wireframe**. Model tự động quay vòng và chạy clip chuyển dạng
+3 giây có sẵn trong file gốc. Ai bật "giảm chuyển động" trong hệ điều hành thì khối này đứng yên.
+
+### File gốc và file đã tối ưu
+| | |
+|---|---|
+| Nguồn | `Megas_Anims.glb` (Drive) — 109,7 MB, 99 mesh, 6 texture, 1 clip 3 s / 330 kênh |
+| Đã tối ưu | `assets/models/megas-xlr.glb` — **1,7 MB** (Draco + WebP 1024) |
+| Ảnh chờ | `assets/models/megas-xlr-poster.jpg` — 1200×675, 52 KB |
+
+Lệnh tối ưu (giữ nguyên cây node, vì model chuyển động bằng transform từng bộ phận, **không** phải
+skinning — nếu để `--flatten`/`--join` mặc định thì các bộ phận bị gộp và animation sẽ sai):
+
+```
+npx --yes @gltf-transform/cli@4.5.1 optimize Megas_Anims.glb megas-xlr.glb \
+  --compress draco --texture-compress webp --texture-size 1024 \
+  --simplify false --flatten false --join false --instance false
+```
+
+### Khai báo trong `data/projects.json`
+```json
+"model": "assets/models/megas-xlr.glb",
+"modelPoster": "assets/models/megas-xlr-poster.jpg",
+"exposure": "1.1",
+"orbit": "25deg 74deg 100%",
+"orbitNarrow": "25deg 74deg 100%"
+```
+Khung hình do `assets/js/model-3d.js` tự canh theo khung bao ở 4 thời điểm khác nhau của clip, nên
+model không bị cắt khi tay chân duỗi ra. Ảnh poster chụp ở mốc 1,0 s của clip.
+
+Sau khi đổi model: bump `V` trong `tools/build-pages.py`, chạy `build-pages.py`, `qa_sweep.py`, rồi
+mới sync sang `github-export` và push. Lần này `V = 40`, `qa_sweep` **15 trang / 45 lượt tải — 0 lỗi**.
